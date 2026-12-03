@@ -44,7 +44,7 @@ data "azurerm_subscription" "plz_drives" {
 # =============================================================================
 
 # KrijnvanderBurg Group - organisational root management group
-module "krijnvanderburg" {
+module "MG_krijnvanderburg" {
   source = "../../modules/01-management-group"
 
   name                       = "mg-krijnvanderburg-${var.environment}-na-01"
@@ -52,42 +52,38 @@ module "krijnvanderburg" {
   parent_management_group_id = data.azurerm_management_group.tenant_root.id
 }
 
-# Sandbox Management Group - for development and testing
-# Note: Sandbox is intentionally NOT protected to allow experimentation
-module "sandbox" {
-  source = "../../modules/01-management-group"
-
-  name                       = "mg-sandbox-${var.environment}-na-01"
-  display_name               = "mg-sandbox-${var.environment}-na-01"
-  parent_management_group_id = module.krijnvanderburg.id
-}
-
-# Platform Management Group - platform management group
-module "platform" {
-  source = "../../modules/01-management-group"
-
-  name                       = "mg-platform-${var.environment}-na-01"
-  display_name               = "mg-platform-${var.environment}-na-01"
-  parent_management_group_id = module.krijnvanderburg.id
-}
-
-# Landing Zone Management Group - for application workloads
-module "landingzone" {
-  source = "../../modules/01-management-group"
-
-  name                       = "mg-landingzone-${var.environment}-na-01"
-  display_name               = "mg-landingzone-${var.environment}-na-01"
-  parent_management_group_id = module.krijnvanderburg.id
-}
-
-# =============================================================================
-# Policy Definitions
-# =============================================================================
-
-module "policy_deny_delete" {
+module "POLICY_deny_delete" {
   source = "../../modules/02-policy-deny-delete"
 
   name                = "deny-delete-operations"
   display_name        = "Deny Delete Operations"
-  management_group_id = module.krijnvanderburg.id
+  management_group_id = module.MG_krijnvanderburg.id
+}
+
+# Sandbox Management Group - for development and testing
+# Note: Sandbox is intentionally NOT protected to allow experimentation
+module "MG_sandbox" {
+  source = "../../modules/01-management-group"
+
+  name                       = "mg-sandbox-${var.environment}-na-01"
+  display_name               = "mg-sandbox-${var.environment}-na-01"
+  parent_management_group_id = module.MG_krijnvanderburg.id
+}
+
+# Platform Management Group - platform management group
+module "MG_platform" {
+  source = "../../modules/01-management-group"
+
+  name                       = "mg-platform-${var.environment}-na-01"
+  display_name               = "mg-platform-${var.environment}-na-01"
+  parent_management_group_id = module.MG_krijnvanderburg.id
+}
+
+# Landing Zone Management Group - for application workloads
+module "MG_landingzone" {
+  source = "../../modules/01-management-group"
+
+  name                       = "mg-landingzone-${var.environment}-na-01"
+  display_name               = "mg-landingzone-${var.environment}-na-01"
+  parent_management_group_id = module.MG_krijnvanderburg.id
 }
