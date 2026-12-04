@@ -91,7 +91,6 @@ jobs:
 
       - name: OpenTofu apply
         id: apply
-        if: inputs.apply
         uses: ./.github/actions/opentofu-apply
         with:
           working_directory: ${{ inputs.working_directory }}
