@@ -42,6 +42,7 @@ jobs:
       artifact_name: pl-management-dev
       client_id: e7ca86e6-c986-4d07-81c2-7b90f0f856a9 # sp-pl-management-on-dev-na-01
       environment: dev
+      apply: ${{ github.ref == 'refs/heads/main' }}
 
   # ===== Platform Identity =====
   pl-identity-dev:
@@ -53,6 +54,7 @@ jobs:
       artifact_name: pl-identity-dev
       client_id: 2972657a-4e99-44c6-80f8-1e265595c81b # sp-pl-identity-on-dev-na-01
       environment: dev
+      apply: ${{ github.ref == 'refs/heads/main' }}
 
   # ===== Platform connectivity West Europe =====
   pl-connectivity-weu-dev:
@@ -64,6 +66,7 @@ jobs:
       artifact_name: pl-connectivity-dev-weu
       client_id: a93be571-33e9-40d6-8b0f-549c3cf2d0d7 # sp-pl-connectivity-on-dev-na-01
       environment: dev
+      apply: ${{ github.ref == 'refs/heads/main' }}
 
   # ===== Platform connectivity Germany West Central =====
   pl-connectivity-gwc-dev:
@@ -75,6 +78,7 @@ jobs:
       artifact_name: pl-connectivity-dev-gwc
       client_id: a93be571-33e9-40d6-8b0f-549c3cf2d0d7 # sp-pl-connectivity-on-dev-na-01
       environment: dev
+      apply: ${{ github.ref == 'refs/heads/main' }}
 
   # ===== Platform connectivity Global =====
   pl-connectivity-glb-dev:
@@ -86,6 +90,7 @@ jobs:
       artifact_name: pl-connectivity-dev-glb
       client_id: a93be571-33e9-40d6-8b0f-549c3cf2d0d7 # sp-pl-connectivity-on-dev-na-01
       environment: dev
+      apply: ${{ github.ref == 'refs/heads/main' }}
 
   # ===== Platform Landing Zone - Drives =====
   plz-drives-dev:
@@ -97,6 +102,7 @@ jobs:
       artifact_name: plz-drives-dev
       client_id: 75f6a811-1aac-41f2-a225-3ba6cd43b489 # sp-plz-drives-on-dev-na-01
       environment: dev
+      apply: ${{ github.ref == 'refs/heads/main' }}
 
   # # =============================================================================
   # # 03-ovhcloud
@@ -111,6 +117,7 @@ jobs:
   #     working_directory: ./03-ovhcloud/01-platform-management/environments/dev
   #     artifact_name: ovh-pl-management-dev
   #     environment: dev
+  #     apply: ${{ github.ref == 'refs/heads/main' }}
 
   # # ===== OVHcloud Platform Identity =====
   # ovh-pl-identity-dev:
@@ -122,3 +129,4 @@ jobs:
   #     working_directory: ./03-ovhcloud/02-platform-identity/environments/dev
   #     artifact_name: ovh-pl-identity-dev
   #     environment: dev
+  #     apply: ${{ github.ref == 'refs/heads/main' }}

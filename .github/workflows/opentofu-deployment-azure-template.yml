@@ -19,6 +19,11 @@ on:
         description: GitHub environment for deployments (dev, prod)
         required: true
         type: string
+      apply:
+        description: Whether to apply the generated plan
+        required: false
+        type: boolean
+        default: false
       tenant_id:
         description: Azure AD tenant ID
         required: false
@@ -86,6 +91,7 @@ jobs:
 
       - name: OpenTofu apply
         id: apply
+        if: inputs.apply
         uses: ./.github/actions/opentofu-apply
         with:
           working_directory: ${{ inputs.working_directory }}
@@ -93,7 +99,7 @@ jobs:
           apply_output_file: ${{ runner.temp }}/${{ inputs.artifact_name }}-${{ env.APPLY_OUTPUT_FILENAME }}
 
       - name: Post Apply Result to PR
-        if: always() && github.event_name == 'pull_request' && steps.plan.outputs.has_changes == 'true'
+        if: always() && github.event_name == 'pull_request' && steps.plan.outputs.has_changes == 'true' && steps.apply.outcome != 'skipped'
         uses: ./.github/actions/opentofu-apply-comment
         with:
           apply_output_file: ${{ steps.apply.outputs.apply_output_file }}
