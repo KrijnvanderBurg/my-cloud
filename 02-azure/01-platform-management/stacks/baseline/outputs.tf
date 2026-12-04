@@ -16,39 +16,39 @@ output "tenant_root_management_group_id" {
 # Management Group Outputs
 # =============================================================================
 
-output "levendaal_management_group" {
+output "krijnvanderburg_management_group" {
   description = "KrijnvanderBurg root management group details"
   value = {
-    id           = module.krijnvanderburg.id
-    name         = module.krijnvanderburg.name
-    display_name = module.krijnvanderburg.display_name
+    id           = module.MG_krijnvanderburg.id
+    name         = module.MG_krijnvanderburg.name
+    display_name = module.MG_krijnvanderburg.display_name
   }
 }
 
 output "sandbox_management_group" {
   description = "Sandbox management group details"
   value = {
-    id           = module.sandbox.id
-    name         = module.sandbox.name
-    display_name = module.sandbox.display_name
+    id           = module.MG_sandbox.id
+    name         = module.MG_sandbox.name
+    display_name = module.MG_sandbox.display_name
   }
 }
 
 output "platform_management_group" {
   description = "Platform management group details"
   value = {
-    id           = module.platform.id
-    name         = module.platform.name
-    display_name = module.platform.display_name
+    id           = module.MG_platform.id
+    name         = module.MG_platform.name
+    display_name = module.MG_platform.display_name
   }
 }
 
 output "landingzone_management_group" {
   description = "Landing Zone management group details"
   value = {
-    id           = module.landingzone.id
-    name         = module.landingzone.name
-    display_name = module.landingzone.display_name
+    id           = module.MG_landingzones.id
+    name         = module.MG_landingzones.name
+    display_name = module.MG_landingzones.display_name
   }
 }
 
