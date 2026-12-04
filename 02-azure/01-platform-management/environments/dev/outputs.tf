@@ -22,9 +22,9 @@ output "tenant_root_management_group_id" {
 # Management Group Outputs
 # =============================================================================
 
-output "levendaal_management_group" {
+output "krijnvanderburg_management_group" {
   description = "KrijnvanderBurg root management group details"
-  value       = module.baseline.levendaal_management_group
+  value       = module.baseline.krijnvanderburg_management_group
 }
 
 output "sandbox_management_group" {
