@@ -117,6 +117,7 @@ jobs:
   #     working_directory: ./03-ovhcloud/01-platform-management/environments/dev
   #     artifact_name: ovh-pl-management-dev
   #     environment: dev
+  #     apply: ${{ github.ref == 'refs/heads/main' }}
 
   # # ===== OVHcloud Platform Identity =====
   # ovh-pl-identity-dev:
@@ -128,3 +129,4 @@ jobs:
   #     working_directory: ./03-ovhcloud/02-platform-identity/environments/dev
   #     artifact_name: ovh-pl-identity-dev
   #     environment: dev
+  #     apply: ${{ github.ref == 'refs/heads/main' }}
