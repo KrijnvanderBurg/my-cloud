@@ -5,7 +5,6 @@
   ],
   "ignorePaths": [
     ".devcontainer/**",
-    ".github/**",
     "01-onprem/**",
     "03-ovhcloud/**"
   ],
