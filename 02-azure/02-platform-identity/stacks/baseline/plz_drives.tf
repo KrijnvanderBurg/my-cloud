@@ -19,3 +19,9 @@ module "rbac_plz_drives" {
 
   depends_on = [module.sp_plz_drives]
 }
+
+resource "azurerm_role_assignment" "plz_drives_log_analytics_data_reader" {
+  scope                = var.plz_drives_subscription_scope
+  role_definition_name = "Log Analytics Data Reader"
+  principal_id         = module.sp_plz_drives.object_id
+}
