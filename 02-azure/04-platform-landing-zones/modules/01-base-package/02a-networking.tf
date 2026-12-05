@@ -60,7 +60,13 @@ resource "azurerm_subnet" "lz_managed" {
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes     = [each.value.address_prefix]
-  service_endpoints    = each.value.service_endpoints
+
+  dynamic "service_endpoint" {
+    for_each = each.value.service_endpoints
+    content {
+      service = service_endpoint.value
+    }
+  }
 }
 
 # -----------------------------------------------------------------------------
@@ -176,7 +182,13 @@ resource "azurerm_subnet" "azure_reserved" {
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes     = [each.value.address_prefix]
-  service_endpoints    = each.value.service_endpoints
+
+  dynamic "service_endpoint" {
+    for_each = each.value.service_endpoints
+    content {
+      service = service_endpoint.value
+    }
+  }
 }
 
 # =============================================================================
@@ -193,7 +205,13 @@ resource "azurerm_subnet" "azure_delegated" {
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes     = [each.value.address_prefix]
-  service_endpoints    = each.value.service_endpoints
+
+  dynamic "service_endpoint" {
+    for_each = each.value.service_endpoints
+    content {
+      service = service_endpoint.value
+    }
+  }
 
   delegation {
     name = each.value.delegation.name
