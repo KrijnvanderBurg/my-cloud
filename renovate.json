@@ -3,6 +3,7 @@
   "extends": [
     "config:recommended"
   ],
+  "automerge": true,
   "ignorePaths": [
     ".devcontainer/**",
     "01-onprem/**",
