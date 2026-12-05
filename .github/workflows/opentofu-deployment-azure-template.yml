@@ -47,7 +47,7 @@ env:
 jobs:
   deploy:
     name: Lint, Plan & Apply
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
     steps:
       - name: Checkout code
