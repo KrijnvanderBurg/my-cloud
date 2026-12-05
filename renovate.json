@@ -5,7 +5,6 @@
   ],
   "ignorePaths": [
     ".devcontainer/**",
-    ".github/**",
     "01-onprem/**",
     "03-ovhcloud/**"
   ],
@@ -18,17 +17,20 @@
   "packageRules": [
     {
       "matchDatasources": ["terraform-provider", "terraform-module"],
-      "registryUrls": ["https://registry.opentofu.org"]
+      "registryUrls": ["https://registry.opentofu.org"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_version"],
+      "overrideDepName": "opentofu/opentofu",
+      "overridePackageName": "opentofu/opentofu",
+      "rangeStrategy": "bump"
     },
     {
       "matchManagers": ["terraform"],
       "matchFileNames": ["02-azure/**"],
       "groupName": "Azure Terraform dependencies"
-    },
-    {
-      "matchManagers": ["terraform"],
-      "matchDepTypes": ["required_version"],
-      "groupName": "Terraform version constraints"
     },
     {
       "matchManagers": ["github-actions"],
