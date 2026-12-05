@@ -19,32 +19,8 @@ concurrency:
 jobs:
   renovate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-      issues: read
     steps:
-      - name: Check out branch config for Renovate preview
-        if: github.event_name == 'pull_request' || github.ref_name != github.event.repository.default_branch
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Preview Renovate with this branch's config
-        if: github.event_name == 'pull_request' || github.ref_name != github.event.repository.default_branch
-        uses: renovatebot/github-action@v48.0.1
-        with:
-          token: ${{ github.token }}
-          configurationFile: renovate.json
-        env:
-          LOG_LEVEL: debug
-          RENOVATE_REPOSITORIES: ${{ github.repository }}
-          RENOVATE_DRY_RUN: full
-          # Use only the checked-out config instead of merging main's rules back in.
-          RENOVATE_REQUIRE_CONFIG: ignored
-          RENOVATE_ONBOARDING: 'false'
-          RENOVATE_BASE_BRANCH_PATTERNS: ${{ github.head_ref || github.ref_name }}
       - name: Run Renovate
-        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         uses: renovatebot/github-action@v48.0.1
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}

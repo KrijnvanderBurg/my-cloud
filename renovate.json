@@ -24,6 +24,7 @@
     {
       "matchManagers": ["terraform"],
       "matchDepTypes": ["required_version"],
+      "overridePackageName": "opentofu/opentofu",
       "rangeStrategy": "bump"
     },
     {
