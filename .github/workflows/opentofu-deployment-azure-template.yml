@@ -50,8 +50,8 @@ env:
 
 jobs:
   deploy:
-    name: Lint, Plan & Apply
-    runs-on: ubuntu-26.04
+    name: Apply
+    runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
     outputs:
       terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}

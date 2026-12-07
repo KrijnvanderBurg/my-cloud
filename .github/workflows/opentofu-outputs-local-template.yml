@@ -1,0 +1,42 @@
+name: OpenTofu Local State Outputs
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: Path to the OpenTofu configuration and local state
+        required: true
+        type: string
+    secrets:
+      TF_VAR_BOOTSTRAP_STATE_PASSPHRASE:
+        required: true
+    outputs:
+      terraform_outputs:
+        description: Non-sensitive OpenTofu outputs
+        value: ${{ jobs.read.outputs.terraform_outputs }}
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    outputs:
+      terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/opentofu-install
+
+      - uses: ./.github/actions/opentofu-init
+        with:
+          working_directory: ${{ inputs.working_directory }}
+        env:
+          TF_VAR_bootstrap_state_passphrase: ${{ secrets.TF_VAR_BOOTSTRAP_STATE_PASSPHRASE }}
+
+      - id: outputs
+        uses: ./.github/actions/opentofu-outputs
+        with:
+          working_directory: ${{ inputs.working_directory }}
+        env:
+          TF_VAR_bootstrap_state_passphrase: ${{ secrets.TF_VAR_BOOTSTRAP_STATE_PASSPHRASE }}

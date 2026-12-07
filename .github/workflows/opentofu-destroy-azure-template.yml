@@ -7,10 +7,6 @@ on:
         description: Non-sensitive OpenTofu outputs
         value: ${{ jobs.destroy.outputs.terraform_outputs }}
     inputs:
-      outputs_only:
-        description: Read current outputs without planning or destroying resources
-        type: boolean
-        default: false
       working_directory:
         description: Path to the OpenTofu configuration directory
         required: true
@@ -49,8 +45,8 @@ env:
 
 jobs:
   destroy:
-    name: ${{ inputs.outputs_only && 'Read Outputs' || 'Plan & Destroy' }}
-    runs-on: ubuntu-26.04
+    name: Destroy
+    runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
     outputs:
       terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}
@@ -74,13 +70,12 @@ jobs:
           working_directory: ${{ inputs.working_directory }}
 
       - name: OpenTofu destroy plan
-        if: ${{ !inputs.outputs_only }}
         id: plan
         uses: ./.github/actions/opentofu-destroy-plan
         with:
           working_directory: ${{ inputs.working_directory }}
-          plan_binary_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.PLAN_BINARY_FILENAME }}
-          plan_text_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.PLAN_TEXT_FILENAME }}
+          plan_binary_file: ${{ runner.temp }}/${{ inputs.artifact_name }}-${{ env.PLAN_BINARY_FILENAME }}
+          plan_text_file: ${{ runner.temp }}/${{ inputs.artifact_name }}-${{ env.PLAN_TEXT_FILENAME }}
 
       - name: Post Destroy Plan to PR
         if: github.event_name == 'pull_request' && steps.plan.outputs.has_changes == 'true'
@@ -91,13 +86,12 @@ jobs:
           working_directory: ${{ inputs.working_directory }}
 
       - name: OpenTofu destroy
-        if: ${{ !inputs.outputs_only }}
         id: destroy
         uses: ./.github/actions/opentofu-apply
         with:
           working_directory: ${{ inputs.working_directory }}
           plan_binary_file: ${{ steps.plan.outputs.plan_binary_file }}
-          apply_output_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.DESTROY_OUTPUT_FILENAME }}
+          apply_output_file: ${{ runner.temp }}/${{ inputs.artifact_name }}-${{ env.DESTROY_OUTPUT_FILENAME }}
 
       - name: Export OpenTofu outputs
         id: outputs
@@ -110,7 +104,7 @@ jobs:
         uses: ./.github/actions/opentofu-apply-comment
         with:
           apply_output_file: ${{ steps.destroy.outputs.apply_output_file }}
-          environment: ${{ inputs.artifact_name }}
+          environment: ${{ inputs.environment }}
           working_directory: ${{ inputs.working_directory }}
           apply_status: ${{ steps.destroy.outcome }}
           github_token: ${{ secrets.GITHUB_TOKEN }}

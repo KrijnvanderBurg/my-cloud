@@ -23,18 +23,27 @@ jobs:
 
   # Azure
 
+  az-bootstrap-dev-outputs:
+    uses: ./.github/workflows/opentofu-outputs-local-template.yml
+    with:
+      working_directory: ./02-azure/00-bootstrap/environments/dev
+    secrets:
+      TF_VAR_BOOTSTRAP_STATE_PASSPHRASE: ${{ secrets.TF_VAR_BOOTSTRAP_STATE_PASSPHRASE }}
+
+
   az-pl-identity-dev-outputs:
     name: az-pl-identity-dev-outputs
+    needs: [az-bootstrap-dev-outputs]
     uses: ./.github/workflows/opentofu-outputs-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
-      client_id: 2972657a-4e99-44c6-80f8-1e265595c81b # sp-pl-identity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }}
       environment: dev
 
   # ===== Platform Landing Zone - Drives (dev) =====
   az-plz-drives-dev:
     name: az-plz-drives-dev
-    needs: [az-pl-identity-dev-outputs]
+    needs: [az-bootstrap-dev-outputs, az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/04-platform-landing-zones/environments/drives-dev
@@ -56,7 +65,7 @@ jobs:
   # ===== Platform Connectivity (dev-gwc) =====
   az-pl-connectivity-dev-gwc:
     name: az-pl-connectivity-dev-gwc
-    needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
+    needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-gwc
@@ -67,7 +76,7 @@ jobs:
   # ===== Platform Connectivity (dev-weu) =====
   az-pl-connectivity-dev-weu:
     name: az-pl-connectivity-dev-weu
-    needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
+    needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-weu
@@ -78,24 +87,24 @@ jobs:
   # ===== Platform Identity (dev) =====
   az-pl-identity-dev:
     name: az-pl-identity-dev
-    needs: [az-pl-connectivity-dev-glb, az-pl-connectivity-dev-weu, az-pl-connectivity-dev-gwc]
+    needs: [az-bootstrap-dev-outputs, az-pl-connectivity-dev-glb, az-pl-connectivity-dev-weu, az-pl-connectivity-dev-gwc]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
       artifact_name: az-pl-identity-dev
-      client_id: "2972657a-4e99-44c6-80f8-1e265595c81b" # sp-pl-identity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }} # sp-pl-identity-on-dev-na-01
       environment: dev
 
-  # # ===== Platform Management (dev) =====
-  # az-pl-management-dev:
-  #   name: az-pl-management-dev destroy
-  #   needs: [az-pl-identity-dev]
-  #   uses: ./.github/workflows/opentofu-destroy-template.yml
-  #   with:
-  #     working_directory: ./02-azure/01-platform-management/environments/dev
-  #     artifact_name: az-pl-management-dev
-  #     client_id: "e7ca86e6-c986-4d07-81c2-7b90f0f856a9" # sp-pl-management-on-dev-na-01
-  #     environment: dev
+  # ===== Platform Management (dev) =====
+  az-pl-management-dev:
+    name: az-pl-management-dev
+    needs: [az-bootstrap-dev-outputs, az-pl-identity-dev]
+    uses: ./.github/workflows/opentofu-destroy-azure-template.yml
+    with:
+      working_directory: ./02-azure/01-platform-management/environments/dev
+      artifact_name: az-pl-management-dev
+      client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).management_client_id }} # sp-pl-management-on-dev-na-01
+      environment: dev
 
 
   # # OVH Cloud
