@@ -45,7 +45,7 @@ jobs:
   # ===== Platform Connectivity (dev-glb) =====
   az-pl-connectivity-dev-glb:
     name: az-pl-connectivity-dev-glb
-    needs: [az-plz-drives-dev]
+    needs: [az-plz-drives-dev, az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-glb
@@ -56,7 +56,7 @@ jobs:
   # ===== Platform Connectivity (dev-gwc) =====
   az-pl-connectivity-dev-gwc:
     name: az-pl-connectivity-dev-gwc
-    needs: [az-pl-connectivity-dev-glb]
+    needs: [az-pl-connectivity-dev-glb, az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-gwc
@@ -67,7 +67,7 @@ jobs:
   # ===== Platform Connectivity (dev-weu) =====
   az-pl-connectivity-dev-weu:
     name: az-pl-connectivity-dev-weu
-    needs: [az-pl-connectivity-dev-glb]
+    needs: [az-pl-connectivity-dev-glb, az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-weu
