@@ -6,14 +6,12 @@
 # =============================================================================
 # Service Principal Outputs
 # =============================================================================
-output "sp_platform_connectivity" {
-  description = "Platform connectivity service principal for GitHub Actions OIDC"
-  value       = module.baseline.sp_platform_connectivity
-}
-
-output "sp_plz_drives" {
-  description = "PLZ drives service principal for GitHub Actions OIDC"
-  value       = module.baseline.sp_plz_drives
+output "sp_client_ids" {
+  description = "Deployment client IDs keyed by service principal display name"
+  value = {
+    for sp in [module.baseline.sp_platform_connectivity, module.baseline.sp_plz_drives] :
+    sp.display_name => sp.client_id
+  }
 }
 
 # =============================================================================
