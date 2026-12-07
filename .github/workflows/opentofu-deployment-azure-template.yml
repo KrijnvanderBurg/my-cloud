@@ -50,7 +50,7 @@ env:
 
 jobs:
   deploy:
-    name: Lint, Plan & Apply
+    name: Apply
     runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
     outputs:

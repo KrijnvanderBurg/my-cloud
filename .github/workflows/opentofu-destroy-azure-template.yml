@@ -74,8 +74,8 @@ jobs:
         uses: ./.github/actions/opentofu-destroy-plan
         with:
           working_directory: ${{ inputs.working_directory }}
-          plan_binary_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.PLAN_BINARY_FILENAME }}
-          plan_text_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.PLAN_TEXT_FILENAME }}
+          plan_binary_file: ${{ runner.temp }}/${{ inputs.artifact_name }}-${{ env.PLAN_BINARY_FILENAME }}
+          plan_text_file: ${{ runner.temp }}/${{ inputs.artifact_name }}-${{ env.PLAN_TEXT_FILENAME }}
 
       - name: Post Destroy Plan to PR
         if: github.event_name == 'pull_request' && steps.plan.outputs.has_changes == 'true'
@@ -91,7 +91,7 @@ jobs:
         with:
           working_directory: ${{ inputs.working_directory }}
           plan_binary_file: ${{ steps.plan.outputs.plan_binary_file }}
-          apply_output_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.DESTROY_OUTPUT_FILENAME }}
+          apply_output_file: ${{ runner.temp }}/${{ inputs.artifact_name }}-${{ env.DESTROY_OUTPUT_FILENAME }}
 
       - name: Export OpenTofu outputs
         id: outputs
