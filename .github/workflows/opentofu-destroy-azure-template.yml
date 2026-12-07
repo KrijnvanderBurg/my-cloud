@@ -7,10 +7,6 @@ on:
         description: Non-sensitive OpenTofu outputs
         value: ${{ jobs.destroy.outputs.terraform_outputs }}
     inputs:
-      outputs_only:
-        description: Read current outputs without planning or destroying resources
-        type: boolean
-        default: false
       working_directory:
         description: Path to the OpenTofu configuration directory
         required: true
@@ -49,7 +45,7 @@ env:
 
 jobs:
   destroy:
-    name: ${{ inputs.outputs_only && 'Read Outputs' || 'Plan & Destroy' }}
+    name: Destroy
     runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
     outputs:
@@ -74,7 +70,6 @@ jobs:
           working_directory: ${{ inputs.working_directory }}
 
       - name: OpenTofu destroy plan
-        if: ${{ !inputs.outputs_only }}
         id: plan
         uses: ./.github/actions/opentofu-destroy-plan
         with:
@@ -91,7 +86,6 @@ jobs:
           working_directory: ${{ inputs.working_directory }}
 
       - name: OpenTofu destroy
-        if: ${{ !inputs.outputs_only }}
         id: destroy
         uses: ./.github/actions/opentofu-apply
         with:
@@ -110,7 +104,7 @@ jobs:
         uses: ./.github/actions/opentofu-apply-comment
         with:
           apply_output_file: ${{ steps.destroy.outputs.apply_output_file }}
-          environment: ${{ inputs.artifact_name }}
+          environment: ${{ inputs.environment }}
           working_directory: ${{ inputs.working_directory }}
           apply_status: ${{ steps.destroy.outcome }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
