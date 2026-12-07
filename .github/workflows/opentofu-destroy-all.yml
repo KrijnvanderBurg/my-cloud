@@ -23,12 +23,20 @@ jobs:
 
   # Azure
 
+  az-bootstrap-dev-outputs:
+    uses: ./.github/workflows/opentofu-outputs-local-template.yml
+    with:
+      working_directory: ./02-azure/00-bootstrap/environments/dev
+    secrets:
+      TF_VAR_BOOTSTRAP_STATE_PASSPHRASE: ${{ secrets.TF_VAR_BOOTSTRAP_STATE_PASSPHRASE }}
+
   az-pl-identity-dev-outputs:
     name: az-pl-identity-dev-outputs
+    needs: [az-bootstrap-dev-outputs]
     uses: ./.github/workflows/opentofu-outputs-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
-      client_id: b29b1100-dba1-48cf-8564-348c7bbd1c9d # sp-pl-identity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }}
       environment: dev
 
   # ===== Platform Landing Zone - Drives (dev) =====
