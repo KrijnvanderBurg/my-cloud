@@ -1,4 +1,4 @@
-name: OpenTofu Destroy (OVH)
+name: OpenTofu Destroy Stage (OVH)
 
 on:
   workflow_call:
@@ -51,7 +51,7 @@ env:
 
 jobs:
   destroy:
-    name: ${{ inputs.outputs_only && 'Read outputs' || 'Destroy' }} ${{ inputs.artifact_name }}
+    name: ${{ inputs.outputs_only && 'Read Outputs' || 'Plan & Destroy' }}
     runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
     outputs:

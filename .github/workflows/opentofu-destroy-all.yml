@@ -23,7 +23,7 @@ jobs:
   # Azure
 
   az-pl-identity-dev-outputs:
-    name: Read identity outputs before destroy
+    name: az-pl-identity-dev-outputs
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       outputs_only: true
@@ -34,7 +34,7 @@ jobs:
 
   # ===== Platform Landing Zone - Drives (dev) =====
   az-plz-drives-dev:
-    name: az-plz-drives-dev destroy
+    name: az-plz-drives-dev
     needs: [az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -45,7 +45,7 @@ jobs:
 
   # ===== Platform Connectivity (dev-glb) =====
   az-pl-connectivity-dev-glb:
-    name: az-pl-connectivity-dev-glb destroy
+    name: az-pl-connectivity-dev-glb
     needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -56,7 +56,7 @@ jobs:
 
   # ===== Platform Connectivity (dev-gwc) =====
   az-pl-connectivity-dev-gwc:
-    name: az-pl-connectivity-dev-gwc destroy
+    name: az-pl-connectivity-dev-gwc
     needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -67,7 +67,7 @@ jobs:
 
   # ===== Platform Connectivity (dev-weu) =====
   az-pl-connectivity-dev-weu:
-    name: az-pl-connectivity-dev-weu destroy
+    name: az-pl-connectivity-dev-weu
     needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -78,7 +78,7 @@ jobs:
 
   # ===== Platform Identity (dev) =====
   az-pl-identity-dev:
-    name: az-pl-identity-dev destroy
+    name: az-pl-identity-dev
     needs: [az-pl-connectivity-dev-glb, az-pl-connectivity-dev-weu, az-pl-connectivity-dev-gwc]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
