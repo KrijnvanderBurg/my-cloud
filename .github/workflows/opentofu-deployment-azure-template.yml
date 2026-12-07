@@ -105,11 +105,9 @@ jobs:
 
       - name: Export OpenTofu outputs
         id: outputs
-        working-directory: ${{ inputs.working_directory }}
-        shell: bash
-        run: |
-          outputs=$(tofu output -json | jq -ce 'with_entries(select(.value.sensitive == false) | .value = .value.value)')
-          printf 'terraform_outputs=%s\n' "$outputs" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/opentofu-outputs
+        with:
+          working_directory: ${{ inputs.working_directory }}
 
       - name: Post Apply Result to PR
         if: always() && github.event_name == 'pull_request' && steps.plan.outputs.has_changes == 'true' && steps.apply.outcome != 'skipped'

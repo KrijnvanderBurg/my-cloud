@@ -1,0 +1,19 @@
+name: OpenTofu outputs
+description: Read non-sensitive root outputs from the initialized state
+inputs:
+  working_directory:
+    description: Path to the initialized OpenTofu configuration
+    required: true
+outputs:
+  terraform_outputs:
+    description: JSON object mapping non-sensitive output names to values
+    value: ${{ steps.read.outputs.terraform_outputs }}
+runs:
+  using: composite
+  steps:
+    - id: read
+      working-directory: ${{ inputs.working_directory }}
+      shell: bash
+      run: |
+        outputs=$(tofu output -json | jq -ce 'with_entries(select(.value.sensitive == false) | .value = .value.value)')
+        printf 'terraform_outputs=%s\n' "$outputs" >> "$GITHUB_OUTPUT"

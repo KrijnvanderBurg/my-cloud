@@ -2,7 +2,15 @@ name: OpenTofu Destroy (OVH)
 
 on:
   workflow_call:
+    outputs:
+      terraform_outputs:
+        description: Non-sensitive root outputs when called in outputs-only mode
+        value: ${{ jobs.destroy.outputs.terraform_outputs }}
     inputs:
+      outputs_only:
+        description: Read current outputs without planning or destroying resources
+        type: boolean
+        default: false
       working_directory:
         description: Path to the OpenTofu configuration directory
         required: true
@@ -43,9 +51,11 @@ env:
 
 jobs:
   destroy:
-    name: Destroy ${{ inputs.artifact_name }}
+    name: ${{ inputs.outputs_only && 'Read outputs' || 'Destroy' }} ${{ inputs.artifact_name }}
     runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
+    outputs:
+      terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -58,7 +68,15 @@ jobs:
         with:
           working_directory: ${{ inputs.working_directory }}
 
+      - name: Read OpenTofu outputs
+        if: inputs.outputs_only
+        id: outputs
+        uses: ./.github/actions/opentofu-outputs
+        with:
+          working_directory: ${{ inputs.working_directory }}
+
       - name: OpenTofu destroy plan
+        if: ${{ !inputs.outputs_only }}
         id: plan
         uses: ./.github/actions/opentofu-destroy-plan
         with:
@@ -75,6 +93,7 @@ jobs:
           working_directory: ${{ inputs.working_directory }}
 
       - name: OpenTofu destroy
+        if: ${{ !inputs.outputs_only }}
         id: destroy
         uses: ./.github/actions/opentofu-apply
         with:
