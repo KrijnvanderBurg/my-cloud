@@ -35,34 +35,40 @@ jobs:
   # 02-azure
   # =============================================================================
 
+  az-bootstrap-dev-outputs:
+    uses: ./.github/workflows/opentofu-outputs-local-template.yml
+    with:
+      tfstate_filepath: ./02-azure/00-bootstrap/environments/dev/bootstrap-dev.tfstate
+
   # ===== Platform Management =====
   az-pl-management-dev:
     name: az-pl-management-dev
+    needs: [az-bootstrap-dev-outputs]
     uses: ./.github/workflows/opentofu-deployment-azure-template.yml
     with:
       working_directory: ./02-azure/01-platform-management/environments/dev
       artifact_name: az-pl-management-dev
-      client_id: 13d8281d-f40d-4e26-b908-9d8a495e59e0 # sp-pl-management-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).management_client_id }}
       environment: dev
 
   # ===== Platform Identity =====
   az-pl-identity-dev:
     name: az-pl-identity-dev
-    needs: [az-pl-management-dev]
+    needs: [az-bootstrap-dev-outputs, az-pl-management-dev]
     uses: ./.github/workflows/opentofu-deployment-azure-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
       artifact_name: az-pl-identity-dev
-      client_id: b29b1100-dba1-48cf-8564-348c7bbd1c9d # sp-pl-identity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }}
       environment: dev
 
   az-pl-identity-dev-outputs:
     name: az-pl-identity-dev-outputs
-    needs: [az-pl-identity-dev]
+    needs: [az-bootstrap-dev-outputs, az-pl-identity-dev]
     uses: ./.github/workflows/opentofu-outputs-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
-      client_id: b29b1100-dba1-48cf-8564-348c7bbd1c9d # sp-pl-identity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }}
       environment: dev
 
   # ===== Platform connectivity West Europe =====

@@ -1,0 +1,32 @@
+name: OpenTofu Local State Outputs
+
+on:
+  workflow_call:
+    inputs:
+      tfstate_filepath:
+        description: Path to the local tfstate file
+        required: true
+        type: string
+    outputs:
+      terraform_outputs:
+        description: Non-sensitive OpenTofu outputs
+        value: ${{ jobs.read.outputs.terraform_outputs }}
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    outputs:
+      terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: outputs
+        shell: bash
+        env:
+          TFSTATE_FILEPATH: ${{ inputs.tfstate_filepath }}
+        run: |
+          outputs=$(jq -ce '.outputs | with_entries(select(.value.sensitive | not) | .value = .value.value)' < "$TFSTATE_FILEPATH")
+          printf 'terraform_outputs=%s\n' "$outputs" >> "$GITHUB_OUTPUT"
