@@ -24,11 +24,9 @@ jobs:
 
   az-pl-identity-dev-outputs:
     name: az-pl-identity-dev-outputs
-    uses: ./.github/workflows/opentofu-destroy-azure-template.yml
+    uses: ./.github/workflows/opentofu-outputs-template.yml
     with:
-      outputs_only: true
       working_directory: ./02-azure/02-platform-identity/environments/dev
-      artifact_name: az-pl-identity-dev
       client_id: "2972657a-4e99-44c6-80f8-1e265595c81b" # sp-pl-identity-on-dev-na-01
       environment: dev
 
