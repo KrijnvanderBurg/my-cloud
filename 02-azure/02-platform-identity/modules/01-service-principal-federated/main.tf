@@ -14,4 +14,7 @@ resource "azuread_application_federated_identity_credential" "this" {
   issuer         = "https://token.actions.githubusercontent.com"
   subject        = each.value
   audiences      = ["api://AzureADTokenExchange"]
+
+  # On destroy, remove the credential before deleting the service principal.
+  depends_on = [azuread_service_principal.this]
 }
