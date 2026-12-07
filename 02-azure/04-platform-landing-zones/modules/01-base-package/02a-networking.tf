@@ -56,6 +56,9 @@ resource "azurerm_virtual_network_peering" "hub_to_spoke" {
 resource "azurerm_subnet" "lz_managed" {
   for_each = var.lz_managed_subnets
 
+  # Finish both peerings before subnet writes put the spoke VNet into Updating.
+  depends_on = [azurerm_virtual_network_peering.hub_to_spoke]
+
   name                 = each.key
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
@@ -178,6 +181,8 @@ resource "azurerm_subnet_route_table_association" "lz_managed" {
 resource "azurerm_subnet" "azure_reserved" {
   for_each = var.azure_reserved_subnets
 
+  depends_on = [azurerm_virtual_network_peering.hub_to_spoke]
+
   name                 = each.key
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
@@ -200,6 +205,8 @@ resource "azurerm_subnet" "azure_reserved" {
 
 resource "azurerm_subnet" "azure_delegated" {
   for_each = var.azure_delegated_subnets
+
+  depends_on = [azurerm_virtual_network_peering.hub_to_spoke]
 
   name                 = each.key
   resource_group_name  = azurerm_resource_group.this.name
