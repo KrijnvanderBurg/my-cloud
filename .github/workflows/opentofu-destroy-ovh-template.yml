@@ -1,7 +1,11 @@
-name: OpenTofu Destroy (OVH)
+name: OpenTofu Destroy Stage (OVH)
 
 on:
   workflow_call:
+    outputs:
+      terraform_outputs:
+        description: Non-sensitive OpenTofu outputs
+        value: ${{ jobs.destroy.outputs.terraform_outputs }}
     inputs:
       working_directory:
         description: Path to the OpenTofu configuration directory
@@ -44,8 +48,10 @@ env:
 jobs:
   destroy:
     name: Destroy ${{ inputs.artifact_name }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: ${{ inputs.environment }}
+    outputs:
+      terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -81,6 +87,12 @@ jobs:
           working_directory: ${{ inputs.working_directory }}
           plan_binary_file: ${{ steps.plan.outputs.plan_binary_file }}
           apply_output_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.DESTROY_OUTPUT_FILENAME }}
+
+      - name: Export OpenTofu outputs
+        id: outputs
+        uses: ./.github/actions/opentofu-outputs
+        with:
+          working_directory: ${{ inputs.working_directory }}
 
       - name: Post Destroy Result to PR
         if: always() && github.event_name == 'pull_request' && steps.plan.outputs.has_changes == 'true'

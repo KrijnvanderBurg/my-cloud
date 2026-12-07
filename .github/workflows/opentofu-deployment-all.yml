@@ -14,11 +14,12 @@ permissions:
 
 concurrency:
   group: opentofu-operations
+  queue: max
   cancel-in-progress: false
 
 jobs:
   renovate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Run Renovate
         uses: renovatebot/github-action@v48.0.2
@@ -55,48 +56,57 @@ jobs:
       client_id: 2972657a-4e99-44c6-80f8-1e265595c81b # sp-pl-identity-on-dev-na-01
       environment: dev
 
+  az-pl-identity-dev-outputs:
+    name: az-pl-identity-dev-outputs
+    needs: [az-pl-identity-dev]
+    uses: ./.github/workflows/opentofu-outputs-template.yml
+    with:
+      working_directory: ./02-azure/02-platform-identity/environments/dev
+      client_id: 2972657a-4e99-44c6-80f8-1e265595c81b # sp-pl-identity-on-dev-na-01
+      environment: dev
+
   # ===== Platform connectivity West Europe =====
   az-pl-connectivity-dev-weu:
     name: az-pl-connectivity-dev-weu
-    needs: [az-pl-identity-dev]
+    needs: [az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-deployment-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-weu
       artifact_name: az-pl-connectivity-dev-weu
-      client_id: a93be571-33e9-40d6-8b0f-549c3cf2d0d7 # sp-pl-connectivity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
       environment: dev
 
   # ===== Platform connectivity Germany West Central =====
   az-pl-connectivity-dev-gwc:
     name: az-pl-connectivity-dev-gwc
-    needs: [az-pl-identity-dev]
+    needs: [az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-deployment-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-gwc
       artifact_name: az-pl-connectivity-dev-gwc
-      client_id: a93be571-33e9-40d6-8b0f-549c3cf2d0d7 # sp-pl-connectivity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
       environment: dev
 
   # ===== Platform connectivity Global =====
   az-pl-connectivity-dev-glb:
     name: az-pl-connectivity-dev-glb
-    needs: [az-pl-connectivity-dev-weu, az-pl-connectivity-dev-gwc]
+    needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-weu, az-pl-connectivity-dev-gwc]
     uses: ./.github/workflows/opentofu-deployment-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-glb
       artifact_name: az-pl-connectivity-dev-glb
-      client_id: a93be571-33e9-40d6-8b0f-549c3cf2d0d7 # sp-pl-connectivity-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
       environment: dev
 
   # ===== Platform Landing Zone - Drives =====
   az-plz-drives-dev:
     name: az-plz-drives-dev
-    needs: [az-pl-connectivity-dev-glb]
+    needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
     uses: ./.github/workflows/opentofu-deployment-azure-template.yml
     with:
       working_directory: ./02-azure/04-platform-landing-zones/environments/drives-dev
       artifact_name: az-plz-drives-dev
-      client_id: 75f6a811-1aac-41f2-a225-3ba6cd43b489 # sp-plz-drives-on-dev-na-01
+      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-plz-drives-on-dev-na-01'] }}
       environment: dev
 
   # # =============================================================================

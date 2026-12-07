@@ -1,17 +1,9 @@
 resource "azuread_application" "this" {
   display_name = var.name
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 resource "azuread_service_principal" "this" {
   client_id = azuread_application.this.client_id
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 resource "azuread_application_federated_identity_credential" "this" {
@@ -22,4 +14,7 @@ resource "azuread_application_federated_identity_credential" "this" {
   issuer         = "https://token.actions.githubusercontent.com"
   subject        = each.value
   audiences      = ["api://AzureADTokenExchange"]
+
+  # On destroy, remove the credential before deleting the service principal.
+  depends_on = [azuread_service_principal.this]
 }
