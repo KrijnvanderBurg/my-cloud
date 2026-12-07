@@ -38,7 +38,9 @@ jobs:
   az-bootstrap-dev-outputs:
     uses: ./.github/workflows/opentofu-outputs-local-template.yml
     with:
-      tfstate_filepath: ./02-azure/00-bootstrap/environments/dev/bootstrap-dev.tfstate
+      working_directory: ./02-azure/00-bootstrap/environments/dev
+    secrets:
+      TF_VAR_BOOTSTRAP_STATE_PASSPHRASE: ${{ secrets.TF_VAR_BOOTSTRAP_STATE_PASSPHRASE }}
 
   # ===== Platform Management =====
   az-pl-management-dev:

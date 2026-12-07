@@ -3,10 +3,13 @@ name: OpenTofu Local State Outputs
 on:
   workflow_call:
     inputs:
-      tfstate_filepath:
-        description: Path to the local tfstate file
+      working_directory:
+        description: Path to the OpenTofu configuration and local state
         required: true
         type: string
+    secrets:
+      TF_VAR_BOOTSTRAP_STATE_PASSPHRASE:
+        required: true
     outputs:
       terraform_outputs:
         description: Non-sensitive OpenTofu outputs
@@ -23,10 +26,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - id: outputs
-        shell: bash
+      - uses: ./.github/actions/opentofu-install
+
+      - uses: ./.github/actions/opentofu-init
+        with:
+          working_directory: ${{ inputs.working_directory }}
         env:
-          TFSTATE_FILEPATH: ${{ inputs.tfstate_filepath }}
-        run: |
-          outputs=$(jq -ce '.outputs | with_entries(select(.value.sensitive | not) | .value = .value.value)' < "$TFSTATE_FILEPATH")
-          printf 'terraform_outputs=%s\n' "$outputs" >> "$GITHUB_OUTPUT"
+          TF_VAR_bootstrap_state_passphrase: ${{ secrets.TF_VAR_BOOTSTRAP_STATE_PASSPHRASE }}
+
+      - id: outputs
+        uses: ./.github/actions/opentofu-outputs
+        with:
+          working_directory: ${{ inputs.working_directory }}
+        env:
+          TF_VAR_bootstrap_state_passphrase: ${{ secrets.TF_VAR_BOOTSTRAP_STATE_PASSPHRASE }}
