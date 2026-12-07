@@ -1,7 +1,7 @@
 // https://containers.dev/implementors/json_reference/
 {
     "name": "Full (OpenTofu + Ansible)",
-    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-26.04",
     "remoteUser": "vscode",
     "containerUser": "vscode",
     //
