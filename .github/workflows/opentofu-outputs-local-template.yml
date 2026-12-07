@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   read:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}
     steps:
