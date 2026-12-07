@@ -50,7 +50,7 @@ env:
 jobs:
   destroy:
     name: ${{ inputs.outputs_only && 'Read Outputs' || 'Plan & Destroy' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     environment: ${{ inputs.environment }}
     outputs:
       terraform_outputs: ${{ steps.outputs.outputs.terraform_outputs }}
