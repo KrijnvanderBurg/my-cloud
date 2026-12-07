@@ -69,6 +69,8 @@ Terraform/OpenTofu and Ansible configuration for my multi-cloud infrastructure.
 ```
 
 ## Azure
+The [bootstrap dev environment](02-azure/00-bootstrap/environments/dev/) uses local state (`bootstrap-dev.tfstate` in that directory) so it does not depend on Azure storage. Git ignores the state file; back it up securely.
+
 All steps performed to setup initial infrastructure and to current state.
 
 1. **Created Azure Tenant** (`KrijnvanderBurg`) via Azure Portal.
