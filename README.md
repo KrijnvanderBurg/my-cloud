@@ -21,6 +21,11 @@ Terraform/OpenTofu and Ansible configuration for my multi-cloud infrastructure.
 │   ├── 02-base-vms/
 │   └── 03-base-vms-hardening/
 ├── 02-azure/
+│   ├── 00-bootstrap/
+│   │   ├── stacks/baseline/
+│   │   ├── environments/dev/
+│   │   │   └── modules-env/
+│   │   └── modules/
 │   ├── 01-platform-management/
 │   │   ├── stacks/baseline/
 │   │   ├── environments/dev/
