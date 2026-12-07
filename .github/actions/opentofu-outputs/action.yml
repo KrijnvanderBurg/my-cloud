@@ -6,7 +6,7 @@ inputs:
     required: true
 outputs:
   terraform_outputs:
-    description: JSON object mapping non-sensitive output names to values
+    description: Non-sensitive OpenTofu outputs
     value: ${{ steps.read.outputs.terraform_outputs }}
 runs:
   using: composite

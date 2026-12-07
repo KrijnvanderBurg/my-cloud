@@ -4,7 +4,7 @@ on:
   workflow_call:
     outputs:
       terraform_outputs:
-        description: Non-sensitive root outputs when called in outputs-only mode
+        description: Non-sensitive OpenTofu outputs
         value: ${{ jobs.destroy.outputs.terraform_outputs }}
     inputs:
       outputs_only:
@@ -73,13 +73,6 @@ jobs:
         with:
           working_directory: ${{ inputs.working_directory }}
 
-      - name: Read OpenTofu outputs
-        if: inputs.outputs_only
-        id: outputs
-        uses: ./.github/actions/opentofu-outputs
-        with:
-          working_directory: ${{ inputs.working_directory }}
-
       - name: OpenTofu destroy plan
         if: ${{ !inputs.outputs_only }}
         id: plan
@@ -105,6 +98,12 @@ jobs:
           working_directory: ${{ inputs.working_directory }}
           plan_binary_file: ${{ steps.plan.outputs.plan_binary_file }}
           apply_output_file: ${{ runner.temp }}/destroy-${{ inputs.artifact_name }}-${{ env.DESTROY_OUTPUT_FILENAME }}
+
+      - name: Export OpenTofu outputs
+        id: outputs
+        uses: ./.github/actions/opentofu-outputs
+        with:
+          working_directory: ${{ inputs.working_directory }}
 
       - name: Post Destroy Result to PR
         if: always() && github.event_name == 'pull_request' && steps.plan.outputs.has_changes == 'true'

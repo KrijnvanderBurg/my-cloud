@@ -28,7 +28,7 @@ jobs:
     uses: ./.github/workflows/opentofu-outputs-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
-      client_id: "2972657a-4e99-44c6-80f8-1e265595c81b" # sp-pl-identity-on-dev-na-01
+      client_id: 2972657a-4e99-44c6-80f8-1e265595c81b # sp-pl-identity-on-dev-na-01
       environment: dev
 
   # ===== Platform Landing Zone - Drives (dev) =====

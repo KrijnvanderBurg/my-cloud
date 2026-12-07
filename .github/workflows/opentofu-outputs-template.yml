@@ -21,7 +21,7 @@ on:
         default: "90d27970-b92c-43dc-9935-1ed557d8e20e"
     outputs:
       terraform_outputs:
-        description: JSON object mapping non-sensitive root output names to their stored values
+        description: Non-sensitive OpenTofu outputs
         value: ${{ jobs.read.outputs.terraform_outputs }}
 
 permissions:

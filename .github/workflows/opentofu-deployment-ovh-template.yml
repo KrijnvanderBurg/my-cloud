@@ -4,7 +4,7 @@ on:
   workflow_call:
     outputs:
       terraform_outputs:
-        description: JSON object mapping non-sensitive root output names to their applied values
+        description: Non-sensitive OpenTofu outputs
         value: ${{ jobs.deploy.outputs.terraform_outputs }}
     inputs:
       working_directory:
