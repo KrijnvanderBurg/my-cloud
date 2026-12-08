@@ -41,54 +41,59 @@ jobs:
       working_directory: ./02-azure/02-platform-identity/environments/dev
       client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }}
       environment: dev
+      resource_environment: &resource-environment ${{ github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev' }}
 
   # ===== Platform Landing Zone - Drives (dev) =====
   az-plz-drives-dev:
     name: az-plz-drives-dev
     needs: [az-bootstrap-dev-outputs, az-pl-identity-dev-outputs]
-    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-plz-drives-on-dev-na-01'] }}
+    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids[format('sp-plz-drives-on-{0}-na-01', github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev')] }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/04-landing-zones/environments/drives-dev
       artifact_name: az-plz-drives-dev
-      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-plz-drives-on-dev-na-01'] }}
+      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids[format('sp-plz-drives-on-{0}-na-01', github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev')] }}
       environment: dev
+      resource_environment: *resource-environment
 
   # ===== Platform Connectivity (dev-glb) =====
   az-pl-connectivity-dev-glb:
     name: az-pl-connectivity-dev-glb
     needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
-    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
+    if: &has-connectivity-client ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids[format('sp-pl-connectivity-on-{0}-na-01', github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev')] }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-glb
       artifact_name: az-pl-connectivity-dev-glb
-      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
+      client_id: &connectivity-client-id ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids[format('sp-pl-connectivity-on-{0}-na-01', github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev')] }}
       environment: dev
+      resource_environment: *resource-environment
 
   # ===== Platform Connectivity (dev-gwc) =====
   az-pl-connectivity-dev-gwc:
     name: az-pl-connectivity-dev-gwc
     needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
-    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
+    if: *has-connectivity-client
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-gwc
       artifact_name: az-pl-connectivity-dev-gwc
-      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
+      client_id: *connectivity-client-id
       environment: dev
+      resource_environment: *resource-environment
 
   # ===== Platform Connectivity (dev-weu) =====
   az-pl-connectivity-dev-weu:
     name: az-pl-connectivity-dev-weu
     needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
-    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
+    if: *has-connectivity-client
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-weu
       artifact_name: az-pl-connectivity-dev-weu
-      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
+      client_id: *connectivity-client-id
       environment: dev
+      resource_environment: *resource-environment
 
   # ===== Platform Identity (dev) =====
   az-pl-identity-dev:
@@ -101,6 +106,7 @@ jobs:
       artifact_name: az-pl-identity-dev
       client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }} # sp-pl-identity-on-dev-na-01
       environment: dev
+      resource_environment: *resource-environment
 
   # ===== Platform Management (dev) =====
   az-pl-management-dev:
@@ -113,6 +119,7 @@ jobs:
       artifact_name: az-pl-management-dev
       client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).management_client_id }} # sp-pl-management-on-dev-na-01
       environment: dev
+      resource_environment: *resource-environment
 
 
   # # OVH Cloud

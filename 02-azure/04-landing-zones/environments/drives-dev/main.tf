@@ -13,6 +13,7 @@ module "baseline" {
 
   landing_zone            = local.landing_zone
   prefix                  = local.prefix
+  suffix                  = local.suffix
   environment             = local.environment
   location                = local.location
   location_short          = local.location_short

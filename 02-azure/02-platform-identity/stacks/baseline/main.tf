@@ -10,6 +10,7 @@ module "sg_rbac_platform_contributors" {
   source = "../../modules/03-entra-group"
 
   prefix             = var.prefix
+  suffix             = var.suffix
   name               = "rbac-pl-contributors"
   environment        = var.environment
   description        = "Members have Contributor access to platform subscriptions via Azure RBAC"
@@ -21,6 +22,7 @@ module "monitoring_alerts" {
   source = "../../modules/04-monitoring-alerts"
 
   prefix          = var.prefix
+  suffix          = var.suffix
   environment     = var.environment
   location_short  = var.location_short
   location        = var.location

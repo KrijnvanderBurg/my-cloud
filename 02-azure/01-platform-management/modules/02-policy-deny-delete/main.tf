@@ -1,9 +1,9 @@
 # Policy definition to deny all delete operations
 resource "azurerm_policy_definition" "deny_delete" {
-  name                = join("-", compact([var.prefix, "deny-delete-operations"]))
+  name                = join("-", compact([var.prefix, "deny-delete-operations", var.suffix]))
   policy_type         = "Custom"
   mode                = "All"
-  display_name        = join("-", compact([var.prefix, "Deny Delete Operations"]))
+  display_name        = join("-", compact([var.prefix, "Deny Delete Operations", var.suffix]))
   description         = "This policy denies all delete operations on resources for maximum protection."
   management_group_id = var.management_group_id
 

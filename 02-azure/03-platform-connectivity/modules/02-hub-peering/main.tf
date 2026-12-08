@@ -7,7 +7,7 @@
 # =============================================================================
 
 resource "azurerm_virtual_network_peering" "this" {
-  name                         = join("-", compact([var.prefix, "peer-hub-${var.source_location_short}-to-hub-${var.target_location_short}"]))
+  name                         = join("-", compact([var.prefix, "peer-hub-${var.source_location_short}-to-hub-${var.target_location_short}", var.suffix]))
   resource_group_name          = var.resource_group_name
   virtual_network_name         = var.virtual_network_name
   remote_virtual_network_id    = var.remote_virtual_network_id

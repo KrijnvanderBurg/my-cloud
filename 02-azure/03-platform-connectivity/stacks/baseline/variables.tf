@@ -8,6 +8,11 @@ variable "prefix" {
   type        = string
 }
 
+variable "suffix" {
+  description = "Deployment suffix for temporary resources"
+  type        = string
+}
+
 variable "environment" {
   description = "Environment name (e.g. dev, test, prod)"
   type        = string

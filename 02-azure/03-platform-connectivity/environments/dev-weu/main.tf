@@ -8,6 +8,7 @@ module "baseline" {
 
   environment         = local.environment
   prefix              = local.prefix
+  suffix              = local.suffix
   location            = local.location
   location_short      = local.location_short
   hub_cidr            = local.hub_cidr

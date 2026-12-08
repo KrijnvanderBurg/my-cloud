@@ -3,7 +3,7 @@
 # =============================================================================
 
 resource "azurerm_virtual_network" "this" {
-  name                = join("-", compact([var.prefix, "vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"]))
+  name                = join("-", compact([var.prefix, "vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
   address_space       = var.address_space
@@ -16,7 +16,7 @@ resource "azurerm_virtual_network" "this" {
 # =============================================================================
 
 resource "azurerm_virtual_network_peering" "spoke_to_hub" {
-  name                         = join("-", compact([var.prefix, "peer-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}-to-${var.hub_vnet_name}"]))
+  name                         = join("-", compact([var.prefix, "peer-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}-to-${var.hub_vnet_name}", var.suffix]))
   resource_group_name          = azurerm_resource_group.this.name
   virtual_network_name         = azurerm_virtual_network.this.name
   remote_virtual_network_id    = var.hub_vnet_id
@@ -28,7 +28,7 @@ resource "azurerm_virtual_network_peering" "spoke_to_hub" {
 resource "azurerm_virtual_network_peering" "hub_to_spoke" {
   provider = azurerm.connectivity
 
-  name                         = join("-", compact([var.prefix, "peer-${var.hub_vnet_name}-to-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"]))
+  name                         = join("-", compact([var.prefix, "peer-${var.hub_vnet_name}-to-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
   resource_group_name          = var.hub_resource_group_name
   virtual_network_name         = var.hub_vnet_name
   remote_virtual_network_id    = azurerm_virtual_network.this.id
@@ -59,7 +59,7 @@ resource "azurerm_subnet" "lz_managed" {
   # Finish both peerings before subnet writes put the spoke VNet into Updating.
   depends_on = [azurerm_virtual_network_peering.hub_to_spoke]
 
-  name                 = join("-", compact([var.prefix, each.key]))
+  name                 = join("-", compact([var.prefix, each.key, var.suffix]))
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes     = [each.value.address_prefix]
@@ -79,13 +79,13 @@ resource "azurerm_subnet" "lz_managed" {
 resource "azurerm_network_security_group" "lz_managed" {
   for_each = var.lz_managed_subnets
 
-  name                = join("-", compact([var.prefix, "nsg-${each.key}"]))
+  name                = join("-", compact([var.prefix, "nsg-${each.key}", var.suffix]))
   location            = var.location
   resource_group_name = azurerm_resource_group.this.name
 
   # Zero-trust: Deny all inbound traffic by default
   security_rule {
-    name                       = "DenyAllInbound"
+    name                       = join("-", compact([var.prefix, "DenyAllInbound", var.suffix]))
     priority                   = 4096
     direction                  = "Inbound"
     access                     = "Deny"
@@ -98,7 +98,7 @@ resource "azurerm_network_security_group" "lz_managed" {
 
   # Zero-trust: Deny all outbound traffic by default
   security_rule {
-    name                       = "DenyAllOutbound"
+    name                       = join("-", compact([var.prefix, "DenyAllOutbound", var.suffix]))
     priority                   = 4096
     direction                  = "Outbound"
     access                     = "Deny"
@@ -120,7 +120,7 @@ resource "azurerm_subnet_network_security_group_association" "lz_managed" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "vnet" {
-  name                       = join("-", compact([var.prefix, "diag-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"]))
+  name                       = join("-", compact([var.prefix, "diag-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
   target_resource_id         = azurerm_virtual_network.this.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
 
@@ -136,7 +136,7 @@ resource "azurerm_monitor_diagnostic_setting" "vnet" {
 resource "azurerm_monitor_diagnostic_setting" "nsg" {
   for_each = var.lz_managed_subnets
 
-  name                       = join("-", compact([var.prefix, "diag-nsg-${each.key}"]))
+  name                       = join("-", compact([var.prefix, "diag-nsg-${each.key}", var.suffix]))
   target_resource_id         = azurerm_network_security_group.lz_managed[each.key].id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
 
@@ -156,7 +156,7 @@ resource "azurerm_monitor_diagnostic_setting" "nsg" {
 resource "azurerm_route_table" "lz_managed" {
   for_each = var.lz_managed_subnets
 
-  name                          = join("-", compact([var.prefix, "rt-${each.key}"]))
+  name                          = join("-", compact([var.prefix, "rt-${each.key}", var.suffix]))
   location                      = var.location
   resource_group_name           = azurerm_resource_group.this.name
   bgp_route_propagation_enabled = false # Explicit route control
@@ -208,7 +208,7 @@ resource "azurerm_subnet" "azure_delegated" {
 
   depends_on = [azurerm_virtual_network_peering.hub_to_spoke]
 
-  name                 = join("-", compact([var.prefix, each.key]))
+  name                 = join("-", compact([var.prefix, each.key, var.suffix]))
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes     = [each.value.address_prefix]
@@ -221,7 +221,7 @@ resource "azurerm_subnet" "azure_delegated" {
   }
 
   delegation {
-    name = each.value.delegation.name
+    name = join("-", compact([var.prefix, each.value.delegation.name, var.suffix]))
 
     service_delegation {
       name    = each.value.delegation.service_delegation.name

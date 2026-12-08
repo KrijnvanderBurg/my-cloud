@@ -7,6 +7,11 @@ variable "prefix" {
   type        = string
 }
 
+variable "suffix" {
+  description = "Deployment suffix for temporary resources"
+  type        = string
+}
+
 variable "instance" {
   description = "Two-digit instance number"
   type        = string
