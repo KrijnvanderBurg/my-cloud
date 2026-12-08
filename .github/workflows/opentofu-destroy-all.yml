@@ -43,6 +43,7 @@ jobs:
   # ===== Platform Landing Zone - Drives (dev) =====
   az-plz-drives-dev:
     name: az-plz-drives-dev
+    if: needs.az-pl-identity-dev-outputs.outputs.terraform_outputs != '{}'
     needs: [az-bootstrap-dev-outputs, az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -54,6 +55,7 @@ jobs:
   # ===== Platform Connectivity (dev-glb) =====
   az-pl-connectivity-dev-glb:
     name: az-pl-connectivity-dev-glb
+    if: needs.az-pl-identity-dev-outputs.outputs.terraform_outputs != '{}'
     needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -65,6 +67,7 @@ jobs:
   # ===== Platform Connectivity (dev-gwc) =====
   az-pl-connectivity-dev-gwc:
     name: az-pl-connectivity-dev-gwc
+    if: needs.az-pl-identity-dev-outputs.outputs.terraform_outputs != '{}'
     needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -76,6 +79,7 @@ jobs:
   # ===== Platform Connectivity (dev-weu) =====
   az-pl-connectivity-dev-weu:
     name: az-pl-connectivity-dev-weu
+    if: needs.az-pl-identity-dev-outputs.outputs.terraform_outputs != '{}'
     needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -87,6 +91,7 @@ jobs:
   # ===== Platform Identity (dev) =====
   az-pl-identity-dev:
     name: az-pl-identity-dev
+    if: needs.az-pl-identity-dev-outputs.outputs.terraform_outputs != '{}'
     needs: [az-bootstrap-dev-outputs, az-pl-connectivity-dev-glb, az-pl-connectivity-dev-weu, az-pl-connectivity-dev-gwc]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
@@ -98,6 +103,7 @@ jobs:
   # ===== Platform Management (dev) =====
   az-pl-management-dev:
     name: az-pl-management-dev
+    if: needs.az-pl-identity-dev-outputs.outputs.terraform_outputs != '{}'
     needs: [az-bootstrap-dev-outputs, az-pl-identity-dev]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
