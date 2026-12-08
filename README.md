@@ -45,7 +45,7 @@ Terraform/OpenTofu and Ansible configuration for my multi-cloud infrastructure.
 │   │   │   ├── dev-gwc/
 │   │   │   └── dev-glb/
 │   │   └── modules/
-│   ├── 04-platform-landing-zones/
+│   ├── 04-landing-zones/
 │   │   ├── stacks/baseline/
 │   │   ├── environments/drives-dev/
 │   │   │   ├── modules-env/

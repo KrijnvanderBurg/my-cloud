@@ -1,5 +1,5 @@
 # =============================================================================
-# Baseline stack: platform-landing-zones
+# Baseline stack: landing-zones
 # =============================================================================
 # Everything that MUST exist in every environment lives here and is defined
 # once. Environment roots call this stack, so a new baseline resource added
