@@ -20,6 +20,7 @@ concurrency:
 jobs:
   # destroy in reverse order of deployment
   # because of dependencies and remote data objects that otherwise do not exist anymore.
+  # needs enforces order; !cancelled() lets each stage check its own ID even after a skip or failure.
 
   # Azure
 
@@ -34,6 +35,7 @@ jobs:
   az-pl-identity-dev-outputs:
     name: az-pl-identity-dev-outputs
     needs: [az-bootstrap-dev-outputs]
+    if: ${{ !cancelled() && fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs || '{}').identity_client_id }}
     uses: ./.github/workflows/opentofu-outputs-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
@@ -44,6 +46,7 @@ jobs:
   az-plz-drives-dev:
     name: az-plz-drives-dev
     needs: [az-bootstrap-dev-outputs, az-pl-identity-dev-outputs]
+    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-plz-drives-on-dev-na-01'] }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/04-landing-zones/environments/drives-dev
@@ -55,6 +58,7 @@ jobs:
   az-pl-connectivity-dev-glb:
     name: az-pl-connectivity-dev-glb
     needs: [az-pl-identity-dev-outputs, az-plz-drives-dev]
+    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-glb
@@ -66,6 +70,7 @@ jobs:
   az-pl-connectivity-dev-gwc:
     name: az-pl-connectivity-dev-gwc
     needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
+    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-gwc
@@ -77,6 +82,7 @@ jobs:
   az-pl-connectivity-dev-weu:
     name: az-pl-connectivity-dev-weu
     needs: [az-pl-identity-dev-outputs, az-pl-connectivity-dev-glb]
+    if: ${{ !cancelled() && fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs || '{}').sp_client_ids['sp-pl-connectivity-on-dev-na-01'] }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-weu
@@ -88,6 +94,7 @@ jobs:
   az-pl-identity-dev:
     name: az-pl-identity-dev
     needs: [az-bootstrap-dev-outputs, az-pl-connectivity-dev-glb, az-pl-connectivity-dev-weu, az-pl-connectivity-dev-gwc]
+    if: ${{ !cancelled() && fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs || '{}').identity_client_id }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
@@ -99,6 +106,7 @@ jobs:
   az-pl-management-dev:
     name: az-pl-management-dev
     needs: [az-bootstrap-dev-outputs, az-pl-identity-dev]
+    if: ${{ !cancelled() && fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs || '{}').management_client_id }}
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
       working_directory: ./02-azure/01-platform-management/environments/dev
