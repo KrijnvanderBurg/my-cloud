@@ -2,6 +2,12 @@
 
 Applies to `02-azure/01-platform-management` and `02-azure/02-platform-identity`.
 
+The regional roots in `02-azure/03-platform-connectivity` also use a baseline
+stack. Its global root peers the two regional hubs. For a temporary deployment,
+set the same `TF_VAR_prefix` for management, both regions, and global peering
+before `tofu init`. Each root then reads and writes state for that prefix.
+An empty prefix keeps the shared dev state keys and resource names.
+
 ## Three tiers
 
 | Tier | Path | Responsibility |

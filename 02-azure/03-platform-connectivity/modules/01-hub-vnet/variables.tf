@@ -2,14 +2,24 @@
 # Hub Network Module - Variables
 # =============================================================================
 
-variable "name" {
-  description = "Name of the hub virtual network"
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
   type        = string
 }
 
-variable "resource_group_name" {
-  description = "Name of the resource group"
+variable "environment" {
+  type = string
+}
+
+variable "location_short" {
+  description = "Short region code for resource names"
   type        = string
+}
+
+variable "instance" {
+  description = "Two-digit instance number"
+  type        = string
+  default     = "01"
 }
 
 variable "location" {

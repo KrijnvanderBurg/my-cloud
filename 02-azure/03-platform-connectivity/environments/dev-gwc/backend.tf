@@ -4,7 +4,7 @@ terraform {
     resource_group_name  = "rg-tfstate-co-dev-gwc-01"
     storage_account_name = "sttfstatecodevgwc01"
     container_name       = "tfstate-pl-connectivity"
-    key                  = "pl-connectivity-dev-gwc.tfstate"
+    key                  = join("-", compact([var.prefix, "pl-connectivity-dev-gwc.tfstate"]))
     use_azuread_auth     = true
   }
 }

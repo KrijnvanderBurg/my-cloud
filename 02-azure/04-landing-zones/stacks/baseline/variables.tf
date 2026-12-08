@@ -3,6 +3,11 @@
 # =============================================================================
 # Required inputs (no defaults) act as the per-environment contract.
 
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
+  type        = string
+}
+
 variable "landing_zone" {
   description = "Landing zone name (e.g. drives, aks)"
   type        = string

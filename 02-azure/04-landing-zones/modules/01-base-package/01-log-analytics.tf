@@ -3,7 +3,7 @@
 # =============================================================================
 
 resource "azurerm_log_analytics_workspace" "this" {
-  name                = local.log_analytics_name
+  name                = join("-", compact([var.prefix, "law-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"]))
   resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
   sku                 = "PerGB2018"
@@ -18,7 +18,7 @@ resource "azurerm_log_analytics_workspace" "this" {
 # =============================================================================
 
 resource "azurerm_storage_account" "logs" {
-  name                     = local.storage_account_logs_name
+  name                     = "${var.prefix}stlogs${var.landing_zone}${var.environment}${var.location_short}${var.instance}"
   resource_group_name      = azurerm_resource_group.this.name
   location                 = azurerm_resource_group.this.location
   account_tier             = "Standard"
@@ -37,7 +37,7 @@ resource "azurerm_storage_account" "logs" {
 }
 
 resource "azurerm_storage_container" "logs" {
-  name                  = "law-export"
+  name                  = join("-", compact([var.prefix, "law-export"]))
   storage_account_id    = azurerm_storage_account.logs.id
   container_access_type = "private"
 
@@ -54,7 +54,7 @@ resource "azurerm_storage_management_policy" "logs_lifecycle" {
     enabled = true
 
     filters {
-      prefix_match = ["law-export/"] # log analytics (law) export container
+      prefix_match = ["${azurerm_storage_container.logs.name}/"]
       blob_types   = ["blockBlob"]
     }
 
@@ -73,7 +73,7 @@ resource "azurerm_storage_management_policy" "logs_lifecycle" {
 # =============================================================================
 
 resource "azurerm_log_analytics_data_export_rule" "to_storage" {
-  name                    = "export-to-storage"
+  name                    = join("-", compact([var.prefix, "export-to-storage"]))
   resource_group_name     = azurerm_resource_group.this.name
   workspace_resource_id   = azurerm_log_analytics_workspace.this.id
   destination_resource_id = azurerm_storage_account.logs.id

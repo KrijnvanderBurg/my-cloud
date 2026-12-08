@@ -22,6 +22,7 @@ module "landing_zone" {
   }
 
   # Naming inputs
+  prefix         = var.prefix
   landing_zone   = var.landing_zone
   environment    = var.environment
   location_short = var.location_short

@@ -7,16 +7,8 @@
 # - Key Vault with RBAC authorization and diagnostic settings
 # =============================================================================
 
-locals {
-  resource_group_name       = "rg-connectivity-${var.landing_zone}-${var.environment}-${var.location_short}-01"
-  log_analytics_name        = "law-${var.landing_zone}-${var.environment}-${var.location_short}-01"
-  key_vault_name            = "kv-${var.landing_zone}-${var.environment}-${var.location_short}-01"
-  vnet_name                 = "vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-01"
-  storage_account_logs_name = "stlogs${var.landing_zone}${var.environment}${var.location_short}01"
-}
-
 resource "azurerm_resource_group" "this" {
-  name     = local.resource_group_name
+  name     = join("-", compact([var.prefix, "rg-connectivity-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"]))
   location = var.location
 
   tags = var.tags

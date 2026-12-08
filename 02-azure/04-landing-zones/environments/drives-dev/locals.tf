@@ -25,6 +25,7 @@ locals {
   location       = "westeurope"
   location_short = "weu"
   environment    = "dev"
+  prefix         = var.prefix
   landing_zone   = "drives"
   common_tags = {
     environment    = local.environment

@@ -27,7 +27,7 @@ data "terraform_remote_state" "management" {
     resource_group_name  = "rg-tfstate-co-dev-gwc-01"
     storage_account_name = "sttfstatecodevgwc01"
     container_name       = "tfstate-pl-management"
-    key                  = "pl-management-dev.tfstate"
+    key                  = join("-", compact([local.prefix, "pl-management-dev.tfstate"]))
     use_azuread_auth     = true
   }
 }
@@ -44,7 +44,7 @@ data "terraform_remote_state" "weu" {
     resource_group_name  = "rg-tfstate-co-dev-gwc-01"
     storage_account_name = "sttfstatecodevgwc01"
     container_name       = "tfstate-pl-connectivity"
-    key                  = "pl-connectivity-dev-weu.tfstate"
+    key                  = join("-", compact([local.prefix, "pl-connectivity-dev-weu.tfstate"]))
     use_azuread_auth     = true
   }
 }
@@ -57,7 +57,7 @@ data "terraform_remote_state" "gwc" {
     resource_group_name  = "rg-tfstate-co-dev-gwc-01"
     storage_account_name = "sttfstatecodevgwc01"
     container_name       = "tfstate-pl-connectivity"
-    key                  = "pl-connectivity-dev-gwc.tfstate"
+    key                  = join("-", compact([local.prefix, "pl-connectivity-dev-gwc.tfstate"]))
     use_azuread_auth     = true
   }
 }

@@ -5,14 +5,14 @@
 # =============================================================================
 
 resource "azurerm_resource_group" "this" {
-  name     = var.resource_group_name
+  name     = join("-", compact([var.prefix, "rg-connectivity-on-${var.environment}-${var.location_short}-${var.instance}"]))
   location = var.location
 
   tags = var.tags
 }
 
 resource "azurerm_virtual_network" "this" {
-  name                = var.name
+  name                = join("-", compact([var.prefix, "vnet-hub-co-${var.environment}-${var.location_short}-${var.instance}"]))
   location            = var.location
   resource_group_name = azurerm_resource_group.this.name
   address_space       = var.address_space
@@ -40,7 +40,7 @@ resource "azurerm_subnet" "azure" {
 resource "azurerm_subnet" "managed" {
   for_each = var.managed_subnets
 
-  name                 = each.key
+  name                 = join("-", compact([var.prefix, each.key]))
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes     = [each.value]
@@ -54,7 +54,7 @@ resource "azurerm_network_security_group" "this" {
   depends_on = [azurerm_resource_group.this]
   for_each   = var.managed_subnets
 
-  name                = "nsg-${each.key}"
+  name                = join("-", compact([var.prefix, "nsg-${each.key}"]))
   location            = var.location
   resource_group_name = azurerm_resource_group.this.name
 
@@ -100,7 +100,7 @@ resource "azurerm_route_table" "this" {
   depends_on = [azurerm_resource_group.this]
   for_each   = var.managed_subnets
 
-  name                          = "rt-${each.key}"
+  name                          = join("-", compact([var.prefix, "rt-${each.key}"]))
   location                      = var.location
   resource_group_name           = azurerm_resource_group.this.name
   bgp_route_propagation_enabled = false

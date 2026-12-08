@@ -15,12 +15,13 @@
 module "hub" {
   source = "../../modules/01-hub-vnet"
 
-  name                = "vnet-hub-co-${var.environment}-${var.location_short}-01"
-  resource_group_name = "rg-connectivity-on-${var.environment}-${var.location_short}-01"
-  location            = var.location
-  address_space       = [var.hub_cidr]
-  azure_subnets       = var.hub_azure_subnets
-  managed_subnets     = var.hub_managed_subnets
+  prefix          = var.prefix
+  environment     = var.environment
+  location_short  = var.location_short
+  location        = var.location
+  address_space   = [var.hub_cidr]
+  azure_subnets   = var.hub_azure_subnets
+  managed_subnets = var.hub_managed_subnets
 
   tags = var.tags
 }

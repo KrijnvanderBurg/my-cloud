@@ -4,7 +4,7 @@
 # =============================================================================
 
 resource "azurerm_key_vault" "this" {
-  name                          = local.key_vault_name
+  name                          = join("-", compact([var.prefix, "kv-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"]))
   resource_group_name           = azurerm_resource_group.this.name
   location                      = azurerm_resource_group.this.location
   tenant_id                     = var.tenant_id
@@ -22,7 +22,7 @@ resource "azurerm_key_vault" "this" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "key_vault" {
-  name                       = "diag-${local.key_vault_name}"
+  name                       = join("-", compact([var.prefix, "diag-kv-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"]))
   target_resource_id         = azurerm_key_vault.this.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
 

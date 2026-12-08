@@ -12,7 +12,9 @@
 module "hub_weu_to_hub_gwc" {
   source = "../../modules/02-hub-peering"
 
-  name                      = "peer-hub-weu-to-hub-gwc"
+  prefix                    = local.prefix
+  source_location_short     = "weu"
+  target_location_short     = "gwc"
   resource_group_name       = local.hubs.weu.resource_group_name
   virtual_network_name      = local.hubs.weu.name
   remote_virtual_network_id = local.hubs.gwc.id
@@ -24,7 +26,9 @@ module "hub_weu_to_hub_gwc" {
 module "hub_gwc_to_hub_weu" {
   source = "../../modules/02-hub-peering"
 
-  name                      = "peer-hub-gwc-to-hub-weu"
+  prefix                    = local.prefix
+  source_location_short     = "gwc"
+  target_location_short     = "weu"
   resource_group_name       = local.hubs.gwc.resource_group_name
   virtual_network_name      = local.hubs.gwc.name
   remote_virtual_network_id = local.hubs.weu.id
