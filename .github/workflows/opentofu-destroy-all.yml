@@ -46,7 +46,7 @@ jobs:
     needs: [az-bootstrap-dev-outputs, az-pl-identity-dev-outputs]
     uses: ./.github/workflows/opentofu-destroy-azure-template.yml
     with:
-      working_directory: ./02-azure/04-platform-landing-zones/environments/drives-dev
+      working_directory: ./02-azure/04-landing-zones/environments/drives-dev
       artifact_name: az-plz-drives-dev
       client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids['sp-plz-drives-on-dev-na-01'] }}
       environment: dev

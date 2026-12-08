@@ -30,7 +30,7 @@ locals {
     environment    = local.environment
     managed_by     = "opentofu"
     project        = "krijnvanderburg"
-    layer          = "platform-landing-zone"
+    layer          = "landing-zone"
     landing_zone   = local.landing_zone
     location_short = local.location_short
   }

@@ -45,7 +45,7 @@ Terraform/OpenTofu and Ansible configuration for my multi-cloud infrastructure.
 │   │   │   ├── dev-gwc/
 │   │   │   └── dev-glb/
 │   │   └── modules/
-│   ├── 04-platform-landing-zones/
+│   ├── 04-landing-zones/
 │   │   ├── stacks/baseline/
 │   │   ├── environments/drives-dev/
 │   │   │   ├── modules-env/
@@ -74,8 +74,8 @@ Terraform/OpenTofu and Ansible configuration for my multi-cloud infrastructure.
 2. **Create the management subscription** (`pl-management-co-dev-na-01` / `e388ddce-c79d-4db0-8a6f-cd69b1708954`).
 3. **Create the identity subscription** (`9312c5c5-b089-4b62-bb90-0d92d421d66c`).
 4. Set the tenant and subscription IDs in [bootstrap dev locals](02-azure/00-bootstrap/environments/dev/locals.tf).
-5. In the [bootstrap dev directory](02-azure/00-bootstrap/environments/dev/), run `tofu init`, then `tofu apply`. If the bootstrap resources already exist, import them before applying.
-6. Set the GitHub Actions repository secret `TF_VAR_BOOTSTRAP_STATE_PASSPHRASE` to the same passphrase used for `bootstrap_state_passphrase` locally. The [deployment workflow](.github/workflows/opentofu-deployment-all.yml) uses it to read the management and identity client IDs from the encrypted `02-azure/00-bootstrap/` tf state.
+5. In [bootstrap dev](02-azure/00-bootstrap/environments/dev/), run `tofu init`, then `tofu apply`. Supply `bootstrap_state_passphrase` when running `tofu apply` to encrypt the state stored in Git. Then save the same passphrase as the GitHub Actions repository secret `TF_VAR_BOOTSTRAP_STATE_PASSPHRASE`.
+6. Run the [Deployment All](.github/workflows/opentofu-deployment-all.yml) workflow in GitHub Actions.
 
 ## OVHcloud
 
