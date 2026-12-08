@@ -4,6 +4,11 @@
 # Required inputs (no defaults) act as the per-environment contract: an
 # environment root that forgets to supply one of these fails at plan time.
 
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
+  type        = string
+}
+
 variable "environment" {
   description = "Environment name used in resource naming (e.g. dev, test, prod)"
   type        = string

@@ -11,8 +11,9 @@ data "azurerm_management_group" "tenant_root" {
 module "MG_krijnvanderburg" {
   source = "../../modules/01-management-group"
 
-  name                       = "mg-krijnvanderburg-${var.environment}-na-01"
-  display_name               = "mg-krijnvanderburg-${var.environment}-na-01"
+  prefix                     = var.prefix
+  name                       = "krijnvanderburg"
+  environment                = var.environment
   parent_management_group_id = data.azurerm_management_group.tenant_root.id
 }
 
@@ -20,7 +21,6 @@ module "MG_krijnvanderburg" {
 module "POLICY_deny_delete" {
   source = "../../modules/02-policy-deny-delete"
 
-  name                = "deny-delete-operations"
-  display_name        = "Deny Delete Operations"
+  prefix              = var.prefix
   management_group_id = module.MG_krijnvanderburg.id
 }

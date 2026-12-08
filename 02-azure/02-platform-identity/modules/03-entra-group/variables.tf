@@ -1,6 +1,21 @@
-variable "display_name" {
-  description = "The display name for the security group"
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
   type        = string
+}
+
+variable "name" {
+  description = "Base name of the security group"
+  type        = string
+}
+
+variable "environment" {
+  type = string
+}
+
+variable "instance" {
+  description = "Two-digit instance number"
+  type        = string
+  default     = "01"
 }
 
 variable "description" {

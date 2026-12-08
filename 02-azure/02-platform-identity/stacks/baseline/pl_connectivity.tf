@@ -2,7 +2,9 @@
 module "sp_platform_connectivity" {
   source = "../../modules/01-service-principal-federated"
 
-  name = "sp-pl-connectivity-on-${var.environment}-na-01"
+  prefix      = var.prefix
+  name        = "pl-connectivity"
+  environment = var.environment
   subjects = [
     "repo:KrijnvanderBurg/my-cloud:environment:${var.environment}"
   ]

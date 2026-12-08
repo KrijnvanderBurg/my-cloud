@@ -2,6 +2,11 @@
 # Variables
 # =============================================================================
 
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
+  type        = string
+}
+
 variable "principal_id" {
   description = "The object ID of the PLZ drives service principal"
   type        = string

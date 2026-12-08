@@ -1,11 +1,21 @@
-variable "name" {
-  description = "Name (ID) for the management group"
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
   type        = string
 }
 
-variable "display_name" {
-  description = "Display name for the management group"
+variable "name" {
+  description = "Base name of the management group"
   type        = string
+}
+
+variable "environment" {
+  type = string
+}
+
+variable "instance" {
+  description = "Two-digit instance number"
+  type        = string
+  default     = "01"
 }
 
 variable "parent_management_group_id" {

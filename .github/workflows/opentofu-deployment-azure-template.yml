@@ -23,6 +23,10 @@ on:
         description: GitHub environment for deployments (dev, prod)
         required: true
         type: string
+      prefix:
+        description: Optional deployment prefix for layers supporting PR isolation
+        type: string
+        default: ''
       apply:
         description: Whether to apply the generated plan
         required: false
@@ -40,6 +44,7 @@ permissions:
   id-token: write
 
 env:
+  TF_VAR_prefix: ${{ inputs.prefix }}
   ARM_CLIENT_ID: ${{ inputs.client_id }}
   ARM_TENANT_ID: ${{ inputs.tenant_id }}
   ARM_USE_OIDC: true

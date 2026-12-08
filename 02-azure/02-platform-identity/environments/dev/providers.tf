@@ -32,7 +32,7 @@ data "terraform_remote_state" "management" {
     resource_group_name  = "rg-tfstate-co-dev-gwc-01"
     storage_account_name = "sttfstatecodevgwc01"
     container_name       = "tfstate-pl-management"
-    key                  = "pl-management-dev.tfstate"
+    key                  = join("-", compact([local.prefix, "pl-management-dev.tfstate"]))
     use_azuread_auth     = true
   }
 }

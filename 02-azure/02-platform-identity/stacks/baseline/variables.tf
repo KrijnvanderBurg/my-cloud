@@ -6,6 +6,11 @@
 # Management-layer values are passed in explicitly so this stack stays pure
 # and does not read remote state itself.
 
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
+  type        = string
+}
+
 variable "environment" {
   description = "Environment name used in resource naming (e.g. dev, test, prod)"
   type        = string

@@ -1,16 +1,26 @@
-variable "environment" {
-  description = "Environment name (dev, test, accp, prod)"
+variable "prefix" {
+  description = "Deployment prefix for temporary resources"
   type        = string
 }
 
 variable "location" {
-  description = "Azure location_short for the resource group"
+  description = "Azure region for the resource group"
   type        = string
 }
 
 variable "location_short" {
-  description = "Short location_short code for naming (e.g., gwc for germanywestcentral)"
+  description = "Short region code for resource names"
   type        = string
+}
+
+variable "environment" {
+  type = string
+}
+
+variable "instance" {
+  description = "Two-digit instance number"
+  type        = string
+  default     = "01"
 }
 
 variable "subscription_id" {

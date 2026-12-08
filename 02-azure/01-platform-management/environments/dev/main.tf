@@ -7,6 +7,7 @@
 module "baseline" {
   source = "../../stacks/baseline"
 
+  prefix      = local.prefix
   environment = local.environment
   tenant_id   = local.tenant_id
 
