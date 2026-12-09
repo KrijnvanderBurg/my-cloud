@@ -23,10 +23,6 @@ on:
         description: GitHub environment for deployments (dev, prod)
         required: true
         type: string
-      resource_environment:
-        description: OpenTofu resource and state environment
-        required: true
-        type: string
       tenant_id:
         description: Azure AD tenant ID
         required: false
@@ -39,7 +35,7 @@ permissions:
   id-token: write
 
 env:
-  TF_VAR_environment: ${{ inputs.resource_environment }}
+  TF_VAR_environment: ${{ inputs.environment }}
   ARM_CLIENT_ID: ${{ inputs.client_id }}
   ARM_TENANT_ID: ${{ inputs.tenant_id }}
   ARM_USE_OIDC: true

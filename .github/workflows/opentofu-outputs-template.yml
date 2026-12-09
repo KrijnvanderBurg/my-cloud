@@ -15,12 +15,9 @@ on:
         description: Azure client ID for OIDC authentication
         required: true
         type: string
-      resource_environment:
-        description: OpenTofu resource and state environment
-        required: true
-        type: string
       tenant_id:
         description: Azure tenant ID for OIDC authentication
+        required: true
         type: string
         default: "90d27970-b92c-43dc-9935-1ed557d8e20e"
     outputs:
@@ -37,7 +34,7 @@ jobs:
     runs-on: ubuntu-26.04
     environment: ${{ inputs.environment }}
     env:
-      TF_VAR_environment: ${{ inputs.resource_environment }}
+      TF_VAR_environment: ${{ inputs.environment }}
       ARM_CLIENT_ID: ${{ inputs.client_id }}
       ARM_TENANT_ID: ${{ inputs.tenant_id }}
       ARM_USE_OIDC: true

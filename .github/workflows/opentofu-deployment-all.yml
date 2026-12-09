@@ -6,6 +6,11 @@ on:
   # push:
   #   branches: [main]
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to deploy
+        required: true
+        type: number
 
 permissions:
   contents: read
@@ -51,8 +56,7 @@ jobs:
       working_directory: ./02-azure/01-platform-management/environments/dev
       artifact_name: az-pl-management-dev
       client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).management_client_id }}
-      environment: dev
-      resource_environment: &resource-environment ${{ github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev' }}
+      environment: &environment ${{ format('pr{0}', github.event.pull_request.number || inputs.pr_number) }}
 
   # ===== Platform Identity =====
   az-pl-identity-dev:
@@ -63,8 +67,7 @@ jobs:
       working_directory: ./02-azure/02-platform-identity/environments/dev
       artifact_name: az-pl-identity-dev
       client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }}
-      environment: dev
-      resource_environment: *resource-environment
+      environment: *environment
 
   az-pl-identity-dev-outputs:
     name: az-pl-identity-dev-outputs
@@ -73,8 +76,7 @@ jobs:
     with:
       working_directory: ./02-azure/02-platform-identity/environments/dev
       client_id: ${{ fromJSON(needs.az-bootstrap-dev-outputs.outputs.terraform_outputs).identity_client_id }}
-      environment: dev
-      resource_environment: *resource-environment
+      environment: *environment
 
   # ===== Platform connectivity West Europe =====
   az-pl-connectivity-dev-weu:
@@ -84,9 +86,8 @@ jobs:
     with:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-weu
       artifact_name: az-pl-connectivity-dev-weu
-      client_id: &connectivity-client-id ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids[format('sp-pl-connectivity-on-{0}-na-01', github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev')] }}
-      environment: dev
-      resource_environment: *resource-environment
+      client_id: &connectivity-client-id ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids[format('sp-pl-connectivity-on-pr{0}-na-01', github.event.pull_request.number || inputs.pr_number)] }}
+      environment: *environment
 
   # ===== Platform connectivity Germany West Central =====
   az-pl-connectivity-dev-gwc:
@@ -97,8 +98,7 @@ jobs:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-gwc
       artifact_name: az-pl-connectivity-dev-gwc
       client_id: *connectivity-client-id
-      environment: dev
-      resource_environment: *resource-environment
+      environment: *environment
 
   # ===== Platform connectivity Global =====
   az-pl-connectivity-dev-glb:
@@ -109,8 +109,7 @@ jobs:
       working_directory: ./02-azure/03-platform-connectivity/environments/dev-glb
       artifact_name: az-pl-connectivity-dev-glb
       client_id: *connectivity-client-id
-      environment: dev
-      resource_environment: *resource-environment
+      environment: *environment
 
   # ===== Platform Landing Zone - Drives =====
   az-plz-drives-dev:
@@ -120,9 +119,8 @@ jobs:
     with:
       working_directory: ./02-azure/04-landing-zones/environments/drives-dev
       artifact_name: az-plz-drives-dev
-      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids[format('sp-plz-drives-on-{0}-na-01', github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || 'dev')] }}
-      environment: dev
-      resource_environment: *resource-environment
+      client_id: ${{ fromJSON(needs.az-pl-identity-dev-outputs.outputs.terraform_outputs).sp_client_ids[format('sp-plz-drives-on-pr{0}-na-01', github.event.pull_request.number || inputs.pr_number)] }}
+      environment: *environment
 
   # # =============================================================================
   # # 03-ovhcloud
