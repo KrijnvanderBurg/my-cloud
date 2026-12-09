@@ -5,6 +5,11 @@ Applies to `02-azure/01-platform-management` and `02-azure/02-platform-identity`
 The regional roots in `02-azure/03-platform-connectivity` also use a baseline
 stack. Its global root peers the two regional hubs.
 
+Azure PR workflows use the existing `dev` GitHub environment for OIDC login,
+matching the federated credential subject. OpenTofu uses `pr<number>` for
+resource names and state keys during deployment, output reads, and teardown.
+No per-PR GitHub environment or federated credential is needed.
+
 ## Three tiers
 
 | Tier | Path | Responsibility |
