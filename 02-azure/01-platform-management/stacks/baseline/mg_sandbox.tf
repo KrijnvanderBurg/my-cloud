@@ -3,8 +3,6 @@
 module "MG_sandbox" {
   source = "../../modules/01-management-group"
 
-  prefix                     = var.prefix
-  suffix                     = var.suffix
   name                       = "sandbox"
   environment                = var.environment
   parent_management_group_id = module.MG_krijnvanderburg.id

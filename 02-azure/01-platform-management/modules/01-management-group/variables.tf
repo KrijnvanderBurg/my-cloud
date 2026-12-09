@@ -1,13 +1,3 @@
-variable "prefix" {
-  description = "Deployment prefix for temporary resources"
-  type        = string
-}
-
-variable "suffix" {
-  description = "Deployment suffix for temporary resources"
-  type        = string
-}
-
 variable "name" {
   description = "Base name of the management group"
   type        = string

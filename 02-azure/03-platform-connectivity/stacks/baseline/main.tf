@@ -15,8 +15,6 @@
 module "hub" {
   source = "../../modules/01-hub-vnet"
 
-  prefix          = var.prefix
-  suffix          = var.suffix
   environment     = var.environment
   location_short  = var.location_short
   location        = var.location

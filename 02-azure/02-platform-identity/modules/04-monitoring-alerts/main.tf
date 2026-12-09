@@ -1,24 +1,24 @@
 resource "azurerm_resource_group" "monitoring" {
-  name     = join("-", compact([var.prefix, "rg-identity-monitoring-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
+  name     = "rg-identity-monitoring-${var.environment}-${var.location_short}-${var.instance}"
   location = var.location
   tags     = var.tags
 }
 
 resource "azurerm_monitor_action_group" "identity_alerts" {
-  name                = join("-", compact([var.prefix, "ag-identity-alerts-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
+  name                = "ag-identity-alerts-${var.environment}-${var.location_short}-${var.instance}"
   resource_group_name = azurerm_resource_group.monitoring.name
   short_name          = "id-alert"
   tags                = var.tags
 
   email_receiver {
-    name                    = join("-", compact([var.prefix, "security-team", var.suffix]))
+    name                    = "security-team"
     email_address           = var.alert_email
     use_common_alert_schema = true
   }
 }
 
 resource "azurerm_monitor_activity_log_alert" "admin_activity" {
-  name                = join("-", compact([var.prefix, "alert-admin-activity-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
+  name                = "alert-admin-activity-${var.environment}-${var.location_short}-${var.instance}"
   resource_group_name = azurerm_resource_group.monitoring.name
   location            = "westeurope"
   scopes              = ["/subscriptions/${var.subscription_id}"]

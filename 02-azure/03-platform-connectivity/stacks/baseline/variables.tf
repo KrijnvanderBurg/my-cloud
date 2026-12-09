@@ -3,16 +3,6 @@
 # =============================================================================
 # Required inputs (no defaults) act as the per-environment contract.
 
-variable "prefix" {
-  description = "Deployment prefix for temporary resources"
-  type        = string
-}
-
-variable "suffix" {
-  description = "Deployment suffix for temporary resources"
-  type        = string
-}
-
 variable "environment" {
   description = "Environment name (e.g. dev, test, prod)"
   type        = string

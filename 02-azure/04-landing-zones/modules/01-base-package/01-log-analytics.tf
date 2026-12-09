@@ -3,7 +3,7 @@
 # =============================================================================
 
 resource "azurerm_log_analytics_workspace" "this" {
-  name                = join("-", compact([var.prefix, "law-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
+  name                = "law-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"
   resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
   sku                 = "PerGB2018"
@@ -18,7 +18,7 @@ resource "azurerm_log_analytics_workspace" "this" {
 # =============================================================================
 
 resource "azurerm_storage_account" "logs" {
-  name                     = "${var.prefix}stlogs${var.landing_zone}${var.environment}${var.location_short}${var.instance}${var.suffix}"
+  name                     = "stlogs${var.landing_zone}${var.environment}${var.location_short}${var.instance}"
   resource_group_name      = azurerm_resource_group.this.name
   location                 = azurerm_resource_group.this.location
   account_tier             = "Standard"
@@ -37,7 +37,7 @@ resource "azurerm_storage_account" "logs" {
 }
 
 resource "azurerm_storage_container" "logs" {
-  name                  = join("-", compact([var.prefix, "law-export", var.suffix]))
+  name                  = "law-export"
   storage_account_id    = azurerm_storage_account.logs.id
   container_access_type = "private"
 
@@ -50,7 +50,7 @@ resource "azurerm_storage_management_policy" "logs_lifecycle" {
   storage_account_id = azurerm_storage_account.logs.id
 
   rule {
-    name    = join("-", compact([var.prefix, "log-retention-policy", var.suffix]))
+    name    = "log-retention-policy"
     enabled = true
 
     filters {
@@ -73,7 +73,7 @@ resource "azurerm_storage_management_policy" "logs_lifecycle" {
 # =============================================================================
 
 resource "azurerm_log_analytics_data_export_rule" "to_storage" {
-  name                    = join("-", compact([var.prefix, "export-to-storage", var.suffix]))
+  name                    = "export-to-storage"
   resource_group_name     = azurerm_resource_group.this.name
   workspace_resource_id   = azurerm_log_analytics_workspace.this.id
   destination_resource_id = azurerm_storage_account.logs.id

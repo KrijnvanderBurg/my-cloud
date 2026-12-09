@@ -2,8 +2,6 @@
 module "sp_platform_connectivity" {
   source = "../../modules/01-service-principal-federated"
 
-  prefix      = var.prefix
-  suffix      = var.suffix
   name        = "pl-connectivity"
   environment = var.environment
   subjects = [

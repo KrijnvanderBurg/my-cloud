@@ -28,8 +28,6 @@ locals {
   # Environment Configuration
   # ---------------------------------------------------------------------------
   environment = var.environment
-  prefix      = var.prefix
-  suffix      = var.suffix
 
   # ---------------------------------------------------------------------------
   # Common Tags

@@ -2,16 +2,6 @@
 # VNet Peering Module - Variables
 # =============================================================================
 
-variable "prefix" {
-  description = "Deployment prefix for temporary resources"
-  type        = string
-}
-
-variable "suffix" {
-  description = "Deployment suffix for temporary resources"
-  type        = string
-}
-
 variable "source_location_short" {
   description = "Short region code of the source hub"
   type        = string

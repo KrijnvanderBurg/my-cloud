@@ -8,7 +8,7 @@
 # =============================================================================
 
 resource "azurerm_resource_group" "this" {
-  name     = join("-", compact([var.prefix, "rg-connectivity-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
+  name     = "rg-connectivity-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"
   location = var.location
 
   tags = var.tags

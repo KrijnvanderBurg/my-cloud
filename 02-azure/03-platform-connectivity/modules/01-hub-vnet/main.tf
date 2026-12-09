@@ -5,14 +5,14 @@
 # =============================================================================
 
 resource "azurerm_resource_group" "this" {
-  name     = join("-", compact([var.prefix, "rg-connectivity-on-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
+  name     = "rg-connectivity-on-${var.environment}-${var.location_short}-${var.instance}"
   location = var.location
 
   tags = var.tags
 }
 
 resource "azurerm_virtual_network" "this" {
-  name                = join("-", compact([var.prefix, "vnet-hub-co-${var.environment}-${var.location_short}-${var.instance}", var.suffix]))
+  name                = "vnet-hub-co-${var.environment}-${var.location_short}-${var.instance}"
   location            = var.location
   resource_group_name = azurerm_resource_group.this.name
   address_space       = var.address_space
@@ -40,7 +40,7 @@ resource "azurerm_subnet" "azure" {
 resource "azurerm_subnet" "managed" {
   for_each = var.managed_subnets
 
-  name                 = join("-", compact([var.prefix, each.key, var.suffix]))
+  name                 = each.key
   resource_group_name  = azurerm_resource_group.this.name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes     = [each.value]
@@ -54,12 +54,12 @@ resource "azurerm_network_security_group" "this" {
   depends_on = [azurerm_resource_group.this]
   for_each   = var.managed_subnets
 
-  name                = join("-", compact([var.prefix, "nsg-${each.key}", var.suffix]))
+  name                = "nsg-${each.key}"
   location            = var.location
   resource_group_name = azurerm_resource_group.this.name
 
   security_rule {
-    name                       = join("-", compact([var.prefix, "DenyAllInbound", var.suffix]))
+    name                       = "DenyAllInbound"
     priority                   = 4096
     direction                  = "Inbound"
     access                     = "Deny"
@@ -71,7 +71,7 @@ resource "azurerm_network_security_group" "this" {
   }
 
   security_rule {
-    name                       = join("-", compact([var.prefix, "DenyAllOutbound", var.suffix]))
+    name                       = "DenyAllOutbound"
     priority                   = 4096
     direction                  = "Outbound"
     access                     = "Deny"
@@ -100,7 +100,7 @@ resource "azurerm_route_table" "this" {
   depends_on = [azurerm_resource_group.this]
   for_each   = var.managed_subnets
 
-  name                          = join("-", compact([var.prefix, "rt-${each.key}", var.suffix]))
+  name                          = "rt-${each.key}"
   location                      = var.location
   resource_group_name           = azurerm_resource_group.this.name
   bgp_route_propagation_enabled = false

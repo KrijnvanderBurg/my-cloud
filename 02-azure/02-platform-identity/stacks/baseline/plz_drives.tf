@@ -2,8 +2,6 @@
 module "sp_plz_drives" {
   source = "../../modules/01-service-principal-federated"
 
-  prefix      = var.prefix
-  suffix      = var.suffix
   name        = "plz-drives"
   environment = var.environment
   subjects = [
@@ -17,8 +15,6 @@ module "rbac_plz_drives" {
 
   principal_id                    = module.sp_plz_drives.object_id
   environment                     = var.environment
-  prefix                          = var.prefix
-  suffix                          = var.suffix
   plz_drives_subscription_scope   = var.plz_drives_subscription_scope
   connectivity_subscription_scope = var.pl_connectivity_subscription_scope
   tfstate_storage_account_id      = var.tfstate_storage_account_id

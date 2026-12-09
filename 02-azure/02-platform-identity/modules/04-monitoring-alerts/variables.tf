@@ -1,13 +1,3 @@
-variable "prefix" {
-  description = "Deployment prefix for temporary resources"
-  type        = string
-}
-
-variable "suffix" {
-  description = "Deployment suffix for temporary resources"
-  type        = string
-}
-
 variable "location" {
   description = "Azure region for the resource group"
   type        = string

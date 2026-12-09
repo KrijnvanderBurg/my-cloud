@@ -12,8 +12,6 @@ locals {
   # Configuration
   # ---------------------------------------------------------------------------
   environment    = var.environment
-  prefix         = var.prefix
-  suffix         = var.suffix
   location       = "germanywestcentral"
   location_short = "gwc"
   location_index = 2 # weu=1, gwc=2, ..., etc.
