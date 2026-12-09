@@ -25,7 +25,7 @@ concurrency:
 jobs:
   # destroy in reverse order of deployment
   # because of dependencies and remote data objects that otherwise do not exist anymore.
-  # needs enforces order; !cancelled() lets each stage check its own ID even after a skip or failure..
+  # needs enforces order; !cancelled() lets each stage check its own ID even after a skip or failure.
 
   # Azure
 
