@@ -1,6 +1,7 @@
 # Pre-commit hooks for Terraform/OpenTofu
 # Install: pip install pre-commit && pre-commit install
-# Run manually: pre-commit run --all-files
+# Manual: pre-commit run --all-files
+#         pre-commit run --hook-stage pre-push --all-files
 
 repos:
   # General hooks
@@ -21,19 +22,17 @@ repos:
     hooks:
       - id: tofu-fmt
         name: OpenTofu fmt
-        entry: tofu fmt
+        entry: .github/scripts/opentofu-fmt.sh
         language: system
-        files: \.tf(vars)?$
-        pass_filenames: true
+        files: '\.(tf|tofu|tfvars|tftest\.hcl|tofutest\.hcl)$'
 
-  - repo: local
-    hooks:
       - id: tofu-validate
-        name: OpenTofu validate
-        entry: tofu validate
+        name: OpenTofu validate environments
+        entry: |
+          bash -ec 'for dir in 02-azure/*/environments/*/; do
+            (cd "$dir" && "$OLDPWD/.github/scripts/opentofu-validate.sh")
+          done'
         language: system
-        files: \.tf(vars)?$
-        pass_filenames: false
 
   # # Ansible linting - use system `ansible-lint` to avoid isolated venv import issues
   # - repo: local
