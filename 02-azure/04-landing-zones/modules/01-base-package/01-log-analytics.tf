@@ -3,7 +3,7 @@
 # =============================================================================
 
 resource "azurerm_log_analytics_workspace" "this" {
-  name                = local.log_analytics_name
+  name                = "law-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"
   resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
   sku                 = "PerGB2018"
@@ -18,7 +18,7 @@ resource "azurerm_log_analytics_workspace" "this" {
 # =============================================================================
 
 resource "azurerm_storage_account" "logs" {
-  name                     = local.storage_account_logs_name
+  name                     = "stlogs${var.landing_zone}${var.environment}${var.location_short}${var.instance}"
   resource_group_name      = azurerm_resource_group.this.name
   location                 = azurerm_resource_group.this.location
   account_tier             = "Standard"
@@ -54,7 +54,7 @@ resource "azurerm_storage_management_policy" "logs_lifecycle" {
     enabled = true
 
     filters {
-      prefix_match = ["law-export/"] # log analytics (law) export container
+      prefix_match = ["${azurerm_storage_container.logs.name}/"]
       blob_types   = ["blockBlob"]
     }
 

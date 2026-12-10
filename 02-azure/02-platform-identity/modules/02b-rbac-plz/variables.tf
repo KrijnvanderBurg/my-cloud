@@ -2,6 +2,10 @@
 # Variables
 # =============================================================================
 
+variable "environment" {
+  type = string
+}
+
 variable "principal_id" {
   description = "The object ID of the PLZ drives service principal"
   type        = string

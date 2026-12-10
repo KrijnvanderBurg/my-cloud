@@ -36,7 +36,7 @@ data "terraform_remote_state" "management" {
     resource_group_name  = "rg-tfstate-co-dev-gwc-01"
     storage_account_name = "sttfstatecodevgwc01"
     container_name       = "tfstate-pl-management"
-    key                  = "pl-management-dev.tfstate"
+    key                  = "pl-management-${local.environment}.tfstate"
     use_azuread_auth     = true
   }
 }
@@ -53,7 +53,7 @@ data "terraform_remote_state" "connectivity_weu" {
     resource_group_name  = "rg-tfstate-co-dev-gwc-01"
     storage_account_name = "sttfstatecodevgwc01"
     container_name       = "tfstate-pl-connectivity"
-    key                  = "pl-connectivity-dev-weu.tfstate"
+    key                  = "pl-connectivity-${local.environment}-weu.tfstate"
     use_azuread_auth     = true
   }
 }

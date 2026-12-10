@@ -2,8 +2,8 @@
 module "MG_platform" {
   source = "../../modules/01-management-group"
 
-  name                       = "mg-platform-${var.environment}-na-01"
-  display_name               = "mg-platform-${var.environment}-na-01"
+  name                       = "platform"
+  environment                = var.environment
   parent_management_group_id = module.MG_krijnvanderburg.id
 }
 

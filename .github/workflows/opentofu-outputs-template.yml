@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       environment:
-        description: GitHub environment used for backend authentication
+        description: OpenTofu resource and state environment (e.g. pr42)
         required: true
         type: string
       client_id:
@@ -17,6 +17,7 @@ on:
         type: string
       tenant_id:
         description: Azure tenant ID for OIDC authentication
+        required: false
         type: string
         default: "90d27970-b92c-43dc-9935-1ed557d8e20e"
     outputs:
@@ -31,8 +32,9 @@ permissions:
 jobs:
   read:
     runs-on: ubuntu-26.04
-    environment: ${{ inputs.environment }}
+    environment: dev
     env:
+      TF_VAR_environment: ${{ inputs.environment }}
       ARM_CLIENT_ID: ${{ inputs.client_id }}
       ARM_TENANT_ID: ${{ inputs.tenant_id }}
       ARM_USE_OIDC: true

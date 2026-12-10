@@ -32,7 +32,7 @@ resource "azurerm_role_assignment" "tfstate" {
 
 # Custom role for VNet peering only
 resource "azurerm_role_definition" "vnet_peering_only" {
-  name  = "VNet Peering Only - PLZ Drives"
+  name  = "VNet Peering Only - PLZ Drives - ${var.environment}"
   scope = var.connectivity_subscription_scope
 
   permissions {

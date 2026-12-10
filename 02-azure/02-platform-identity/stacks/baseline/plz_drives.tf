@@ -2,9 +2,10 @@
 module "sp_plz_drives" {
   source = "../../modules/01-service-principal-federated"
 
-  name = "sp-plz-drives-on-${var.environment}-na-01"
+  name        = "plz-drives"
+  environment = var.environment
   subjects = [
-    "repo:KrijnvanderBurg/my-cloud:environment:${var.environment}"
+    "repo:KrijnvanderBurg/my-cloud:environment:dev"
   ]
 }
 
@@ -13,6 +14,7 @@ module "rbac_plz_drives" {
   source = "../../modules/02b-rbac-plz"
 
   principal_id                    = module.sp_plz_drives.object_id
+  environment                     = var.environment
   plz_drives_subscription_scope   = var.plz_drives_subscription_scope
   connectivity_subscription_scope = var.pl_connectivity_subscription_scope
   tfstate_storage_account_id      = var.tfstate_storage_account_id

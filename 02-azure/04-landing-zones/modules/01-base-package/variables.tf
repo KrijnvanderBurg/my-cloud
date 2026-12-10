@@ -2,6 +2,12 @@
 # Naming Variables
 # =============================================================================
 
+variable "instance" {
+  description = "Two-digit instance number"
+  type        = string
+  default     = "01"
+}
+
 variable "landing_zone" {
   description = "Landing zone identifier (e.g., 'drives')"
   type        = string

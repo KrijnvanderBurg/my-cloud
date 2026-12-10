@@ -23,7 +23,7 @@ locals {
   # ---------------------------------------------------------------------------
   # location_short Configuration
   # ---------------------------------------------------------------------------
-  environment    = "dev"
+  environment    = var.environment
   location_short = "gwc"
   location       = "germanywestcentral"
 

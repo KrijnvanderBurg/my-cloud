@@ -1,5 +1,5 @@
 resource "azuread_application" "this" {
-  display_name = var.name
+  display_name = "sp-${var.name}-on-${var.environment}-na-${var.instance}"
 }
 
 resource "azuread_service_principal" "this" {

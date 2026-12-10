@@ -2,8 +2,13 @@
 # VNet Peering Module - Variables
 # =============================================================================
 
-variable "name" {
-  description = "Name of the peering (from source perspective)"
+variable "source_location_short" {
+  description = "Short region code of the source hub"
+  type        = string
+}
+
+variable "target_location_short" {
+  description = "Short region code of the target hub"
   type        = string
 }
 

@@ -1,6 +1,16 @@
 variable "name" {
-  description = "Display name for the service principal and application"
+  description = "Base name of the service principal"
   type        = string
+}
+
+variable "environment" {
+  type = string
+}
+
+variable "instance" {
+  description = "Two-digit instance number"
+  type        = string
+  default     = "01"
 }
 
 variable "subjects" {

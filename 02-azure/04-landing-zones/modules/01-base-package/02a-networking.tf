@@ -3,7 +3,7 @@
 # =============================================================================
 
 resource "azurerm_virtual_network" "this" {
-  name                = local.vnet_name
+  name                = "vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
   address_space       = var.address_space
@@ -16,7 +16,7 @@ resource "azurerm_virtual_network" "this" {
 # =============================================================================
 
 resource "azurerm_virtual_network_peering" "spoke_to_hub" {
-  name                         = "peer-${local.vnet_name}-to-${var.hub_vnet_name}"
+  name                         = "peer-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}-to-${var.hub_vnet_name}"
   resource_group_name          = azurerm_resource_group.this.name
   virtual_network_name         = azurerm_virtual_network.this.name
   remote_virtual_network_id    = var.hub_vnet_id
@@ -28,7 +28,7 @@ resource "azurerm_virtual_network_peering" "spoke_to_hub" {
 resource "azurerm_virtual_network_peering" "hub_to_spoke" {
   provider = azurerm.connectivity
 
-  name                         = "peer-${var.hub_vnet_name}-to-${local.vnet_name}"
+  name                         = "peer-${var.hub_vnet_name}-to-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"
   resource_group_name          = var.hub_resource_group_name
   virtual_network_name         = var.hub_vnet_name
   remote_virtual_network_id    = azurerm_virtual_network.this.id
@@ -120,7 +120,7 @@ resource "azurerm_subnet_network_security_group_association" "lz_managed" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "vnet" {
-  name                       = "diag-${local.vnet_name}"
+  name                       = "diag-vnet-spoke-${var.landing_zone}-${var.environment}-${var.location_short}-${var.instance}"
   target_resource_id         = azurerm_virtual_network.this.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
 

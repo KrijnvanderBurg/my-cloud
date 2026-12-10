@@ -1,9 +1,9 @@
 # Policy definition to deny all delete operations
 resource "azurerm_policy_definition" "deny_delete" {
-  name                = var.name
+  name                = "deny-delete-operations"
   policy_type         = "Custom"
   mode                = "All"
-  display_name        = var.display_name
+  display_name        = "Deny Delete Operations"
   description         = "This policy denies all delete operations on resources for maximum protection."
   management_group_id = var.management_group_id
 

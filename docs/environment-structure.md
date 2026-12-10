@@ -2,11 +2,18 @@
 
 Applies to `02-azure/01-platform-management` and `02-azure/02-platform-identity`.
 
+The regional roots in `02-azure/03-platform-connectivity` also use a baseline
+stack. Its global root peers the two regional hubs.
+
+Azure PR workflows use the existing `dev` GitHub environment for OIDC login, matching the federated credential subject.
+OpenTofu uses `pr<number>` for resource names and state keys during deployment, output reads, and teardown.
+No per-PR GitHub environment or federated credential is needed.
+
 ## Three tiers
 
 | Tier | Path | Responsibility |
 |------|------|----------------|
-| Shared modules | `<layer>/modules/` | Atomic resource building blocks reused across stacks and environments. Zero environment-awareness. |
+| Shared modules | `<layer>/modules/` | Build resource names from stack inputs such as base name, environment, and regional code. Numbered resources default to instance `01`. |
 | Stack compositions | `<layer>/stacks/<stack-name>/` | Baseline composition: each stack defines resources that **must exist in all environments** that call it. Defined once per stack. |
 | Environment-specific resources | `<layer>/environments/<env>/modules-env/` | Environment-only customizations (policies, roles, alerts, etc.). Keeps env-specific code visually separate. |
 | Environment root | `<layer>/environments/<env>/` | Thin layer: provider + backend + `locals.tf` (env values) + one `module "baseline"` call (from `stacks/`) + references to `./modules-env/*` + `moved {}` blocks for state migration. |
