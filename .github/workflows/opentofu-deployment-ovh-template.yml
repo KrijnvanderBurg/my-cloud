@@ -64,13 +64,18 @@ jobs:
       - name: Install OpenTofu
         uses: ./.github/actions/opentofu-install
 
+      - name: OpenTofu fmt
+        uses: ./.github/actions/opentofu-fmt
+        with:
+          working_directory: ${{ inputs.working_directory }}
+
       - name: OpenTofu init
         uses: ./.github/actions/opentofu-init
         with:
           working_directory: ${{ inputs.working_directory }}
 
-      - name: OpenTofu lint
-        uses: ./.github/actions/opentofu-lint
+      - name: OpenTofu validate
+        uses: ./.github/actions/opentofu-validate
         with:
           working_directory: ${{ inputs.working_directory }}
 
