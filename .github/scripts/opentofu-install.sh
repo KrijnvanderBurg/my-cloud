@@ -25,7 +25,7 @@ deb-src [signed-by=/etc/apt/keyrings/opentofu.gpg,/etc/apt/keyrings/opentofu-rep
 
     # Install OpenTofu
     sudo apt-get update
-    sudo apt-get install -y "tofu=1.13.11"
+    sudo apt-get install -y "tofu=1.13.10"
 
     # Clean up
     sudo rm -rf /var/lib/apt/lists/*
