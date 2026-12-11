@@ -1,7 +1,7 @@
-# Pre-commit hooks for Terraform/OpenTofu
-# Install: pip install pre-commit && pre-commit install
-# Manual: pre-commit run --all-files
-#         pre-commit run --hook-stage pre-push --all-files
+# prek hooks for Terraform/OpenTofu
+# Install: pipx install prek && prek install
+# Manual: prek run --all-files
+#         prek run --hook-stage pre-push --all-files
 
 repos:
   # General hooks
