@@ -18,7 +18,7 @@
     //
     "containerEnv": {},
     "onCreateCommand": {
-        "pre-commit-install": "pipx install pre-commit && pre-commit install",
+        "prek-install": "pipx install prek && prek install",
         "opentofu-install": "bash .github/scripts/opentofu-install.sh"
         // "ansible-install": "bash .github/scripts/ansible-install.sh"
     },
@@ -84,7 +84,7 @@
 						{
 							"label": "All",
 							"dependsOn": [
-								"pre-commit run (all files)"
+								"prek run (all files)"
 							],
 							"dependsOrder": "sequence",
 							"runOptions": {
@@ -94,9 +94,9 @@
 							"problemMatcher": []
 						},
                         {
-                            "label": "pre-commit run (all files)",
+                            "label": "prek run (all files)",
                             "type": "shell",
-                            "command": "pre-commit",
+                            "command": "prek",
                             "args": [
                                 "run",
                                 "--all-files"
