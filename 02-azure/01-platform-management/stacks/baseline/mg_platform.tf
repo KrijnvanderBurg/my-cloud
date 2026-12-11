@@ -4,7 +4,7 @@ module "MG_platform" {
 
   name                       = "platform"
   environment                = var.environment
-  parent_management_group_id = module.MG_krijnvanderburg.id
+  parent_management_group_id = module.MG_root.id
 }
 
 # Subscriptions are manually assigned to management groups
