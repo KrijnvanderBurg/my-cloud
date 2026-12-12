@@ -19,9 +19,9 @@ output "tenant_root_management_group_id" {
 output "krijnvanderburg_management_group" {
   description = "KrijnvanderBurg root management group details"
   value = {
-    id           = module.MG_krijnvanderburg.id
-    name         = module.MG_krijnvanderburg.name
-    display_name = module.MG_krijnvanderburg.display_name
+    id           = module.MG_root.id
+    name         = module.MG_root.name
+    display_name = module.MG_root.display_name
   }
 }
 

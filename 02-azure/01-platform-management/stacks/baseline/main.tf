@@ -8,7 +8,7 @@ data "azurerm_management_group" "tenant_root" {
 }
 
 # Organisational root management group
-module "MG_krijnvanderburg" {
+module "MG_root" {
   source = "../../modules/01-management-group"
 
   name                       = "krijnvanderburg"
@@ -18,7 +18,31 @@ module "MG_krijnvanderburg" {
 
 # Root policy
 module "POLICY_deny_delete" {
-  source = "../../modules/02-policy-deny-delete"
+  source = "../../modules/02a-policy-deny-delete"
 
-  management_group_id = module.MG_krijnvanderburg.id
+  management_group_id = module.MG_root.id
+}
+
+resource "azurerm_management_group_policy_assignment" "deny_delete" {
+  name                 = "deny-delete"
+  display_name         = "Deny Delete"
+  description          = "Prevents deletion of resources under the organizational root management group."
+  policy_definition_id = module.POLICY_deny_delete.id
+  management_group_id  = module.MG_root.id
+  enforce              = true
+}
+
+module "POLICY_allowed_azure_regions" {
+  source = "../../modules/02b-allowed-azure-regions"
+
+  management_group_id = module.MG_root.id
+}
+
+resource "azurerm_management_group_policy_assignment" "allowed_azure_regions" {
+  name                 = "allowed-azure-regions"
+  display_name         = "Allowed Azure Regions"
+  description          = "Restricts resource locations under the organizational root management group."
+  policy_definition_id = module.POLICY_allowed_azure_regions.id
+  management_group_id  = module.MG_root.id
+  enforce              = true
 }

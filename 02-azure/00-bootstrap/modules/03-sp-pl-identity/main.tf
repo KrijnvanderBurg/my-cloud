@@ -52,6 +52,13 @@ resource "azurerm_role_assignment" "identity_root" {
   principal_type       = "ServicePrincipal"
 }
 
+resource "azurerm_role_assignment" "identity_root_policy" {
+  scope                = var.tenant_root_scope
+  role_definition_name = "Resource Policy Contributor"
+  principal_id         = azuread_service_principal.identity.object_id
+  principal_type       = "ServicePrincipal"
+}
+
 resource "azurerm_role_assignment" "identity_subscription" {
   scope                = "/subscriptions/${var.identity_subscription_id}"
   role_definition_name = "Contributor"
